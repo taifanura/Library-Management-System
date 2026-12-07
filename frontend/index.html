@@ -2,529 +2,562 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Advanced Multi-Library Management System">
-    <title>Advanced Library Management System</title>
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        .logout-button {
-            background: #dc3545;
-            color: white;
-            border: none;
-            padding: 12px 26px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .logout-button:hover {
-            background: #b02a37;
-        }
-
-        .logout-button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        #logoutMessage {
-            margin-top: 10px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LibraryHub | Admin Dashboard</title>
+<style>
+:root {
+    --bg:#eef4ff;
+    --navy:#10234b;
+    --blue:#2864dc;
+    --blue2:#4c83f1;
+    --text:#172b4d;
+    --muted:#71809b;
+    --white:#fff;
+    --border:#e5ebf5;
+    --shadow:0 12px 35px rgba(34,69,130,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+    margin:0;
+    font-family:Inter,"Segoe UI",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+button,a{font:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+    width:255px;background:linear-gradient(175deg,#10234b,#173d79);
+    color:white;padding:28px 18px;position:fixed;inset:0 auto 0 0;
+    display:flex;flex-direction:column;z-index:20;
+}
+.brand{font-size:25px;font-weight:800;letter-spacing:.5px;padding:5px 12px}
+.brand span{color:#78a8ff}
+.brand-sub{font-size:11px;letter-spacing:2px;color:#a9bddf;padding:5px 13px 32px}
+.nav-label{font-size:10px;letter-spacing:1.7px;color:#91a9d0;padding:12px}
+.nav-link{
+    display:flex;align-items:center;gap:13px;color:#c5d4ef;
+    text-decoration:none;padding:13px 14px;border-radius:12px;
+    margin:3px 0;font-size:14px;transition:.2s;cursor:pointer;
+}
+.nav-link:hover,.nav-link.active{background:rgba(255,255,255,.14);color:white}
+.nav-icon{width:22px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff22;padding-top:18px}
+.main{margin-left:255px;width:calc(100% - 255px);padding:30px 36px 45px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+.topbar h1{font-size:25px;margin:0;color:var(--navy)}
+.topbar p{color:var(--muted);font-size:13px;margin:6px 0 0}
+.admin-chip{background:white;padding:10px 15px;border-radius:14px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px}
+.avatar{width:35px;height:35px;border-radius:12px;background:#e1ebff;color:#2864dc;display:grid;place-items:center;font-weight:800}
+.admin-name{font-size:13px;font-weight:700}
+.admin-role{font-size:11px;color:var(--muted);margin-top:3px}
+.section{scroll-margin-top:25px;margin-bottom:35px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.section-heading h2{font-size:19px;margin:0;color:var(--navy)}
+.section-heading p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:30px}
+.stat-card{
+    border:1px solid var(--border);background:white;border-radius:18px;
+    padding:21px;box-shadow:var(--shadow);text-align:left;
+    cursor:pointer;transition:.2s;width:100%;color:inherit;
+}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 16px 35px #294d8818}
+.stat-icon{width:42px;height:42px;border-radius:13px;background:#edf3ff;display:grid;place-items:center;font-size:20px;margin-bottom:15px}
+.stat-label{font-size:12px;color:var(--muted)}
+.stat-number{font-size:27px;font-weight:800;color:var(--navy);margin-top:7px}
+.stat-hint{font-size:11px;color:#8492aa;margin-top:5px}
+.panel{background:white;border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.library-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.search-input,.filter-select{
+    border:1px solid var(--border);background:#f8faff;padding:11px 13px;
+    border-radius:10px;outline:none;color:var(--text);min-width:180px;
+}
+.search-input:focus,.filter-select:focus{border-color:#7ca5f6}
+.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.library-card{
+    border:1px solid var(--border);border-radius:15px;padding:17px;
+    background:linear-gradient(145deg,#fff,#f8faff);
+}
+.library-card h3{font-size:15px;margin:0 0 9px;color:var(--navy)}
+.library-type{display:inline-block;background:#eaf1ff;color:#2864dc;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700;margin-bottom:10px}
+.library-card p{font-size:12px;line-height:1.6;color:var(--muted);margin:5px 0}
+.library-card .area{font-weight:700;color:#455c80}
+.count-badge{background:#edf3ff;color:#2864dc;padding:7px 11px;border-radius:20px;font-size:11px;font-weight:700}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--border);font-size:12px}
+th{color:#71809b;background:#f8faff;font-weight:700}
+td{color:#405372}
+.status{padding:5px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.status.available{background:#e6f7ee;color:#16834c}
+.status.unavailable{background:#fff0ed;color:#d34e40}
+.inventory-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.inventory-card{
+    background:#f8faff;border:1px solid var(--border);border-radius:15px;
+    padding:20px;cursor:pointer;text-align:left;transition:.2s;color:inherit;
+}
+.inventory-card:hover,.inventory-card.selected{border-color:#6b98f2;background:#eff5ff}
+.inventory-card h3{font-size:14px;margin:0 0 9px}
+.inventory-card strong{font-size:25px;color:var(--navy)}
+.inventory-card p{font-size:12px;color:var(--muted);margin:8px 0 0}
+.detail-panel{margin-top:16px;padding:16px;border-radius:12px;background:#f1f6ff;border:1px solid #dce8ff;font-size:13px;line-height:1.7;display:none}
+.detail-panel.show{display:block}
+.notice{padding:13px 15px;background:#fff8e8;border:1px solid #f4e3b8;color:#86631b;border-radius:11px;font-size:12px;line-height:1.6;margin-top:15px}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.profile-item{padding:14px;background:#f8faff;border-radius:12px}
+.profile-item small{color:var(--muted);display:block;margin-bottom:6px}
+.profile-item strong{font-size:13px}
+.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.logout-btn{border:1px solid #ffffff35;background:#ffffff12;color:white;border-radius:10px;padding:11px 13px;width:100%;cursor:pointer;text-align:left}
+.logout-btn:hover{background:#ffffff25}
+footer{text-align:center;color:#8a98af;font-size:11px;padding:25px 0}
+.mobile-menu{display:none}
+@media(max-width:1050px){
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .main{padding:25px}
+}
+@media(max-width:720px){
+    .sidebar{width:245px;transform:translateX(-100%);transition:.25s}
+    .sidebar.open{transform:translateX(0)}
+    .main{margin-left:0;width:100%;padding:20px 15px}
+    .mobile-menu{display:block;border:0;background:white;padding:10px 13px;border-radius:10px;cursor:pointer}
+    .topbar{align-items:flex-start}
+    .topbar h1{font-size:20px}
+    .admin-chip{padding:7px}
+    .admin-name,.admin-role{display:none}
+    .stats{gap:10px}
+    .stat-card{padding:14px}
+    .stat-number{font-size:23px}
+    .library-grid{grid-template-columns:1fr}
+    .inventory-cards,.profile-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+    <div class="brand">Library<span>Hub</span></div>
+    <div class="brand-sub">MANAGEMENT SYSTEM</div>
+    <div class="nav-label">MAIN MENU</div>
+    <a class="nav-link active" href="#dashboard" data-section="dashboard"><span class="nav-icon">▦</span> Dashboard</a>
+    <a class="nav-link" href="#libraries" data-section="libraries"><span class="nav-icon">▤</span> Libraries</a>
+    <a class="nav-link" href="#books" data-section="books"><span class="nav-icon">▣</span> Book Catalogue</a>
+    <a class="nav-link" href="#inventory" data-section="inventory"><span class="nav-icon">▥</span> Inventory</a>
+    <a class="nav-link" href="#search" data-section="search"><span class="nav-icon">⌕</span> Search</a>
+    <div class="nav-label">ACCOUNT</div>
+    <a class="nav-link" href="#admin" data-section="admin"><span class="nav-icon">♙</span> Admin Profile</a>
+    <div class="sidebar-bottom">
+        <button class="logout-btn" id="logoutButton">↪ &nbsp; Sign Out</button>
+    </div>
+</aside>
 
-<div class="dashboard">
-
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <div class="logo">
-            <div class="logo-icon">📚</div>
+<main class="main">
+    <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+            <button class="mobile-menu" id="mobileMenu">☰</button>
             <div>
-                <h2>LibraryHub</h2>
-                <span>Management System</span>
+                <h1>Admin Dashboard</h1>
+                <p>Welcome back. Manage your LibraryHub platform.</p>
             </div>
         </div>
-
-        <div class="menu-title">MAIN MENU</div>
-
-        <nav class="navigation">
-            <a href="#dashboard" class="nav-link active"><span>▦</span> Dashboard</a>
-            <a href="#libraries" class="nav-link"><span>🏛</span> Libraries</a>
-            <a href="#books" class="nav-link"><span>📖</span> Book Catalogue</a>
-            <a href="#inventory" class="nav-link"><span>📦</span> Inventory</a>
-            <a href="#search" class="nav-link"><span>🔍</span> Search Books</a>
-        </nav>
-
-        <div class="menu-title">ACCOUNT</div>
-
-        <nav class="navigation">
-            <a href="#admin" class="nav-link"><span>👤</span> Admin Profile</a>
-            <a href="#footer" class="nav-link"><span>⚙</span> Settings</a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <div class="admin-mini">
-                <div class="avatar" id="sidebarAvatar">A</div>
-                <div>
-                    <h4 id="sidebarAdminName">Administrator</h4>
-                    <span>System Admin</span>
-                </div>
-            </div>
+        <div class="admin-chip">
+            <div class="avatar" id="adminAvatar">A</div>
+            <div><div class="admin-name" id="adminName">Administrator</div><div class="admin-role">Administrator</div></div>
         </div>
-    </aside>
+    </header>
 
-    <!-- Main Content -->
-    <main class="main-content">
+    <section class="section" id="dashboard">
+        <div class="section-heading">
+            <div><h2>Dashboard Overview</h2><p>Your library network at a glance</p></div>
+        </div>
+        <div class="stats">
+            <button class="stat-card" data-go="libraries">
+                <div class="stat-icon">⌖</div><div class="stat-label">Total Locations</div>
+                <div class="stat-number" id="totalLibraries">...</div><div class="stat-hint">Explore library directory</div>
+            </button>
+            <button class="stat-card" data-go="books">
+                <div class="stat-icon">▤</div><div class="stat-label">Book Catalogue</div>
+                <div class="stat-number" id="totalBooks">...</div><div class="stat-hint">View catalogue</div>
+            </button>
+            <button class="stat-card" data-go="inventory" data-detail="available">
+                <div class="stat-icon">✓</div><div class="stat-label">Available Copies</div>
+                <div class="stat-number" id="availableCopiesStat">—</div><div class="stat-hint">Click to view details</div>
+            </button>
+            <button class="stat-card" data-go="inventory" data-detail="unavailable">
+                <div class="stat-icon">○</div><div class="stat-label">Unavailable Copies</div>
+                <div class="stat-number" id="unavailableCopiesStat">—</div><div class="stat-hint">Click to view details</div>
+            </button>
+        </div>
+    </section>
 
-        <!-- Header -->
-        <header class="topbar">
-            <div>
-                <h2>Dashboard</h2>
-                <p>Welcome to Advanced Library Management System</p>
+    <section class="section" id="libraries">
+        <div class="section-heading">
+            <div><h2>Library Directory</h2><p>Explore libraries, book centres and learning resources in the directory</p></div>
+            <span class="count-badge" id="libraryCountBadge">Loading...</span>
+        </div>
+        <div class="panel">
+            <div class="library-toolbar">
+                <input class="search-input" id="librarySearch" placeholder="Search name, area or address..." style="flex:1">
+                <select class="filter-select" id="libraryTypeFilter">
+                    <option value="">All Types</option>
+                    <option value="PUBLIC_LIBRARY">Public Library</option>
+                    <option value="UNIVERSITY_LIBRARY">University Library</option>
+                    <option value="PRIVATE_LIBRARY">Private Library</option>
+                    <option value="INSTITUTIONAL_LIBRARY">Institutional Library</option>
+                    <option value="BOOK_CENTRE">Book Centre</option>
+                    <option value="RELIGIOUS_BOOK_CENTRE">Religious Book Centre</option>
+                    <option value="LEARNING_RESOURCE_CENTRE">Learning Resource Centre</option>
+                    <option value="LITERARY_RESOURCE_CENTRE">Literary Resource Centre</option>
+                </select>
             </div>
+            <div class="library-grid" id="libraryGrid"><div class="empty">Loading library directory...</div></div>
+        </div>
+    </section>
 
-            <div class="topbar-right">
-                <span class="admin-status">● Admin Panel</span>
-                <div class="avatar" id="topbarAvatar">A</div>
+    <section class="section" id="books">
+        <div class="section-heading"><div><h2>Book Catalogue</h2><p id="bookCatalogueSubtitle">Loading live database catalogue...</p></div></div>
+        <div class="panel">
+            <div class="library-toolbar">
+                <input class="search-input" id="bookSearch" placeholder="Search title, author or code..." style="flex:1">
             </div>
-        </header>
-
-        <!-- Dashboard -->
-        <section id="dashboard" class="content-section">
-
-            <div class="welcome-banner">
-                <div>
-                    <h1>Welcome to LibraryHub! 👋</h1>
-                    <p>
-                        Manage multiple libraries, books, inventory
-                        and availability from one platform.
-                    </p>
-                </div>
-                <div class="banner-icon">📚</div>
-            </div>
-
-            <div class="stats-grid">
-
-                <div class="stat-card">
-                    <div class="stat-icon blue">🏛</div>
-                    <div>
-                        <p>Total Libraries</p>
-                        <h2 id="totalLibraries">3</h2>
-                        <span>Registered libraries</span>
-                    </div>
-                </div>
-
-                <div class="stat-card">
-                    <div class="stat-icon purple">📚</div>
-                    <div>
-                        <p>Total Book Titles</p>
-                        <h2 id="totalBooks">4</h2>
-                        <span>Registered titles</span>
-                    </div>
-                </div>
-
-                <div class="stat-card">
-                    <div class="stat-icon green">✓</div>
-                    <div>
-                        <p>Available Copies</p>
-                        <h2 id="availableCopies">36</h2>
-                        <span>Across all libraries</span>
-                    </div>
-                </div>
-
-                <div class="stat-card">
-                    <div class="stat-icon orange">📦</div>
-                    <div>
-                        <p>Total Copies</p>
-                        <h2 id="totalCopies">63</h2>
-                        <span>Across all libraries</span>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Search Section -->
-        <section id="search" class="section-card">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Search Across Libraries</h2>
-                    <p>Find books from all registered libraries</p>
-                </div>
-                <span class="section-icon">🔍</span>
-            </div>
-
-            <div class="search-box">
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Search by title, author, ISBN, book code or category..."
-                    aria-label="Search books"
-                >
-                <button type="button" id="searchButton">Search Books</button>
-            </div>
-
-            <div class="search-hint">
-                Search by Book Title | Author | ISBN | Book Code | Category
-            </div>
-        </section>
-
-        <!-- Library Section -->
-        <section id="libraries" class="section-card">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Registered Libraries</h2>
-                    <p>Library information and locations</p>
-                </div>
-                <span class="count-badge">3 Libraries</span>
-            </div>
-
-            <div class="library-grid">
-
-                <div class="library-card">
-                    <div class="library-symbol">🏛</div>
-                    <h3>Central Library</h3>
-                    <p>📍 Zindabazar, Sylhet</p>
-                    <p>☎ 01711111111</p>
-                    <span class="status available">Registered</span>
-                </div>
-
-                <div class="library-card">
-                    <div class="library-symbol">🏛</div>
-                    <h3>City Library</h3>
-                    <p>📍 Ambarkhana, Sylhet</p>
-                    <p>☎ 01722222222</p>
-                    <span class="status available">Registered</span>
-                </div>
-
-                <div class="library-card">
-                    <div class="library-symbol">🏛</div>
-                    <h3>Knowledge Library</h3>
-                    <p>📍 Subidbazar, Sylhet</p>
-                    <p>☎ 01733333333</p>
-                    <span class="status available">Registered</span>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Book Catalogue -->
-        <section id="books" class="section-card">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Book Catalogue</h2>
-                    <p>Books available across registered libraries</p>
-                </div>
-                <span class="count-badge">4 Book Titles</span>
-            </div>
-
-            <div class="table-container">
+            <div class="table-wrap">
                 <table id="bookTable">
-
-                    <thead>
-                        <tr>
-                            <th>Book Information</th>
-                            <th>Author</th>
-                            <th>Category</th>
-                            <th>Library</th>
-                            <th>Available</th>
-                            <th>Price</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td><strong>Introduction to Algorithms</strong><small>BK101 | ISBN: 9780262046305</small></td>
-                            <td>Thomas H. Cormen</td>
-                            <td>Computer Science</td>
-                            <td>Central Library</td>
-                            <td>7 / 10</td>
-                            <td>৳850</td>
-                            <td><span class="status available">Available</span></td>
-                        </tr>
-
-                        <tr>
-                            <td><strong>Database System Concepts</strong><small>BK102 | ISBN: 9780078022159</small></td>
-                            <td>Abraham Silberschatz</td>
-                            <td>Database</td>
-                            <td>Central Library</td>
-                            <td>5 / 8</td>
-                            <td>৳750</td>
-                            <td><span class="status available">Available</span></td>
-                        </tr>
-
-                        <tr>
-                            <td><strong>Clean Code</strong><small>BK103 | ISBN: 9780132350884</small></td>
-                            <td>Robert C. Martin</td>
-                            <td>Programming</td>
-                            <td>City Library</td>
-                            <td>8 / 10</td>
-                            <td>৳700</td>
-                            <td><span class="status available">Available</span></td>
-                        </tr>
-
-                        <tr>
-                            <td><strong>Java: The Complete Reference</strong><small>BK104 | ISBN: 9781260440232</small></td>
-                            <td>Herbert Schildt</td>
-                            <td>Programming</td>
-                            <td>Knowledge Library</td>
-                            <td>2 / 5</td>
-                            <td>৳820</td>
-                            <td><span class="status low">Low Stock</span></td>
-                        </tr>
-
-                        <tr>
-                            <td><strong>Introduction to Algorithms</strong><small>BK101 | ISBN: 9780262046305</small></td>
-                            <td>Thomas H. Cormen</td>
-                            <td>Computer Science</td>
-                            <td>City Library</td>
-                            <td>4 / 6</td>
-                            <td>৳900</td>
-                            <td><span class="status available">Available</span></td>
-                        </tr>
-
-                        <tr>
-                            <td><strong>Database System Concepts</strong><small>BK102 | ISBN: 9780078022159</small></td>
-                            <td>Abraham Silberschatz</td>
-                            <td>Database</td>
-                            <td>Knowledge Library</td>
-                            <td>10 / 12</td>
-                            <td>৳780</td>
-                            <td><span class="status available">Available</span></td>
-                        </tr>
-
-                        <tr>
-                            <td><strong>Clean Code</strong><small>BK103 | ISBN: 9780132350884</small></td>
-                            <td>Robert C. Martin</td>
-                            <td>Programming</td>
-                            <td>Central Library</td>
-                            <td>3 / 5</td>
-                            <td>৳650</td>
-                            <td><span class="status available">Available</span></td>
-                        </tr>
-
-                        <tr>
-                            <td><strong>Java: The Complete Reference</strong><small>BK104 | ISBN: 9781260440232</small></td>
-                            <td>Herbert Schildt</td>
-                            <td>Programming</td>
-                            <td>City Library</td>
-                            <td>5 / 7</td>
-                            <td>৳800</td>
-                            <td><span class="status available">Available</span></td>
-                        </tr>
-
-                    </tbody>
+                    <thead><tr><th>Book Code</th><th>Title</th><th>Author</th><th>Category</th><th>Library</th><th>Availability</th></tr></thead>
+                    <tbody id="bookTableBody"><tr><td colspan="6">Loading books...</td></tr></tbody>
                 </table>
             </div>
+            <div class="empty" id="noBookResults" style="display:none">No matching books found.</div>
+            <div class="notice">Live book records are loaded from the database. Availability is based on recorded library inventory.</div>
+        </div>
+    </section>
 
-            <p id="noResults" class="no-results" hidden>
-                No matching books found.
-            </p>
-
-            <p class="price-note">
-                Note: Displayed prices are listed book prices,
-                not necessarily borrowing fees.
-            </p>
-        </section>
-
-        <!-- Inventory Section -->
-        <section id="inventory" class="section-card">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Inventory Overview</h2>
-                    <p>Book quantity and availability information</p>
-                </div>
-            </div>
-
-            <div class="inventory-info">
-                <div>
-                    <span class="inventory-dot green-dot"></span>
-                    <strong>Available Copies</strong>
-                    <p>36 books are currently available.</p>
-                </div>
-
-                <div>
-                    <span class="inventory-dot orange-dot"></span>
-                    <strong>Unavailable Copies</strong>
-                    <p>27 books are currently unavailable.</p>
-                </div>
-            </div>
-
-            <p class="inventory-note">
-                Inventory information is based on the sample records.
-                Actual quantities will be updated through the administrator
-                panel after backend integration.
-            </p>
-        </section>
-
-        <!-- Admin Profile -->
-        <section id="admin" class="section-card">
-
-            <div class="section-heading">
-                <div>
-                    <h2>Administrator Information</h2>
-                    <p>Authorized system management</p>
-                </div>
-            </div>
-
-            <div class="admin-profile">
-                <div class="avatar large-avatar" id="adminAvatar">A</div>
-                <div>
-                    <h3 id="adminName">Administrator</h3>
-                    <p id="adminUsername">Loading username...</p>
-                    <span class="status available">Authorized Admin</span>
-                </div>
-            </div>
-
-            <div style="margin-top: 25px;">
-                <button type="button" id="logoutButton" class="logout-button">
-                    Logout
+    <section class="section" id="inventory">
+        <div class="section-heading"><div><h2>Inventory Overview</h2><p>Book quantity and availability information</p></div></div>
+        <div class="panel">
+            <div class="inventory-cards">
+                <button class="inventory-card" id="availableCard" data-inventory="available">
+                    <h3>✓ Available Copies</h3><strong>36</strong>
+                    <p>Click to view available-copy information</p>
                 </button>
-                <p id="logoutMessage" role="status"></p>
+                <button class="inventory-card" id="unavailableCard" data-inventory="unavailable">
+                    <h3>○ Unavailable Copies</h3><strong>27</strong>
+                    <p>Click to view unavailable-copy information</p>
+                </button>
             </div>
+            <div class="detail-panel" id="inventoryDetails" aria-live="polite"></div>
+            <div class="notice" id="inventoryNotice">Inventory totals are loaded directly from the database.</div>
+        </div>
+    </section>
 
-        </section>
+    <section class="section" id="search">
+        <div class="section-heading"><div><h2>Quick Search</h2><p>Search the live book catalogue</p></div></div>
+        <div class="panel">
+            <input class="search-input" id="quickSearch" placeholder="Enter a book title, author or book code..." style="width:100%">
+            <p style="font-size:12px;color:#71809b;margin-bottom:0">Search results will be shown in the Book Catalogue section.</p>
+        </div>
+    </section>
 
-        <!-- Footer -->
-        <footer id="footer" class="footer">
-            <p>
-                © 2026 Advanced Multi-Library Management System.
-                All Rights Reserved.
-            </p>
-            <span>Developed with Java, HTML, CSS and MySQL</span>
-        </footer>
-
-    </main>
+    <section class="section" id="admin">
+        <div class="section-heading"><div><h2>Admin Profile</h2><p>Administrator account information</p></div></div>
+        <div class="panel">
+            <div class="profile-grid">
+                <div class="profile-item"><small>Account Name</small><strong id="profileName">Administrator</strong></div>
+                <div class="profile-item"><small>Account Role</small><strong>ADMIN</strong></div>
+                <div class="profile-item"><small>Platform</small><strong>LibraryHub Management System</strong></div>
+                <div class="profile-item"><small>Session</small><strong>Active administrator session</strong></div>
+            </div>
+        </div>
+    </section>
+    <footer>© 2026 LibraryHub · Management System</footer>
+</main>
 </div>
 
 <script>
-    // ADMIN SESSION VERIFICATION
-    async function verifyAdminSession() {
-        try {
-            const response = await fetch("/api/me", {
-                method: "GET",
-                credentials: "same-origin"
-            });
+"use strict";
 
-            if (!response.ok) {
-                window.location.replace("/login.html");
-                return;
-            }
+const $ = (id) => document.getElementById(id);
+let allLibraries = [];
 
-            const session = await response.json();
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[char]);
+}
 
-            if (!session.authenticated || session.role !== "ADMIN") {
-                window.location.replace("/login.html");
-                return;
-            }
+function friendlyType(type) {
+    const names = {
+        BOOK_CENTRE:"Book Centre",
+        RELIGIOUS_BOOK_CENTRE:"Religious Book Centre",
+        PRIVATE_LIBRARY:"Private Library",
+        PUBLIC_LIBRARY:"Public Library",
+        UNIVERSITY_LIBRARY:"University Library",
+        INSTITUTIONAL_LIBRARY:"Institutional Library",
+        LEARNING_RESOURCE_CENTRE:"Learning Resource Centre",
+        LITERARY_RESOURCE_CENTRE:"Literary Resource Centre"
+    };
+    return names[type] || String(type || "Other").replaceAll("_"," ");
+}
 
-            const username = session.username || "Administrator";
-            const initial = username.charAt(0).toUpperCase();
-
-            document.getElementById("adminName").textContent = username;
-            document.getElementById("adminUsername").textContent =
-                "Username: " + username;
-
-            document.getElementById("adminAvatar").textContent = initial;
-            document.getElementById("sidebarAvatar").textContent = initial;
-            document.getElementById("topbarAvatar").textContent = initial;
-            document.getElementById("sidebarAdminName").textContent = username;
-
-        } catch (error) {
+async function verifyAdminSession() {
+    try {
+        const response = await fetch("/api/me", {credentials:"same-origin"});
+        if (!response.ok) {
             window.location.replace("/login.html");
+            return false;
         }
+        const data = await response.json();
+        const role = String(data.role || data.user?.role || "").toUpperCase();
+        if (role !== "ADMIN") {
+            window.location.replace("/login.html");
+            return false;
+        }
+        const name = data.name || data.username || data.user?.name || data.user?.username || "Administrator";
+        $("adminName").textContent = name;
+        $("profileName").textContent = name;
+        $("adminAvatar").textContent = name.trim().charAt(0).toUpperCase() || "A";
+        return true;
+    } catch (error) {
+        console.error("Session verification failed:", error);
+        alert("Could not verify your admin session. Please sign in again.");
+        window.location.replace("/login.html");
+        return false;
     }
+}
 
-    // ADMIN LOGOUT
-    const logoutButton = document.getElementById("logoutButton");
-    const logoutMessage = document.getElementById("logoutMessage");
+async function loadLibraries() {
+    const grid = $("libraryGrid");
+    try {
+        const response = await fetch("/api/libraries", {credentials:"same-origin"});
+        if (!response.ok) throw new Error("Library API returned " + response.status);
+        const data = await response.json();
+        allLibraries = Array.isArray(data.libraries) ? data.libraries : [];
+        $("totalLibraries").textContent = allLibraries.length;
+        $("libraryCountBadge").textContent = allLibraries.length + " Locations";
+        renderLibraries();
+    } catch (error) {
+        console.error("Could not load libraries:", error);
+        grid.innerHTML = '<div class="empty">Unable to load library directory. Please refresh the page or check the server.</div>';
+        $("totalLibraries").textContent = "—";
+        $("libraryCountBadge").textContent = "Unavailable";
+    }
+}
 
-    logoutButton.addEventListener("click", async function() {
-        const confirmed = confirm("Are you sure you want to logout?");
+async function loadBooks() {
+    const tbody = $("bookTableBody");
 
-        if (!confirmed) {
+    try {
+        const response = await fetch("/api/admin/books", {
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            throw new Error("Book API returned " + response.status);
+        }
+
+        const data = await response.json();
+        const books = Array.isArray(data.books) ? data.books : [];
+
+        $("totalBooks").textContent = books.length;
+        $("bookCatalogueSubtitle").textContent =
+            books.length + " books loaded from the database";
+
+        if (books.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="6">No books found in the database.</td></tr>';
+            $("noBookResults").style.display = "none";
             return;
         }
 
-        logoutButton.disabled = true;
-        logoutButton.textContent = "Logging out...";
+        tbody.innerHTML = books.map(book => {
+            const total = Number(book.totalCopies || 0);
+            const available = Number(book.availableCopies || 0);
 
-        try {
-            const response = await fetch("/api/logout", {
-                method: "POST",
-                credentials: "same-origin"
-            });
+            let availability;
+            let statusClass;
 
-            if (response.ok) {
-                window.location.replace("/login.html");
+            if (total === 0) {
+                availability = "Not assigned";
+                statusClass = "unavailable";
+            } else if (available > 0) {
+                availability = available + " / " + total + " available";
+                statusClass = "available";
             } else {
-                logoutMessage.textContent = "Logout failed. Please try again.";
-                logoutButton.disabled = false;
-                logoutButton.textContent = "Logout";
+                availability = "Unavailable";
+                statusClass = "unavailable";
             }
 
-        } catch (error) {
-            logoutMessage.textContent =
-                "Server connection failed. Please try again.";
+            return `
+                <tr>
+                    <td>${escapeHTML(book.bookCode || "N/A")}</td>
+                    <td>${escapeHTML(book.title || "")}</td>
+                    <td>${escapeHTML(book.author || "")}</td>
+                    <td>${escapeHTML(book.category || "")}</td>
+                    <td>${escapeHTML(book.libraries || "Not assigned")}</td>
+                    <td><span class="status ${statusClass}">${escapeHTML(availability)}</span></td>
+                </tr>
+            `;
+        }).join("");
 
-            logoutButton.disabled = false;
-            logoutButton.textContent = "Logout";
-        }
+        filterBooks($("bookSearch").value);
+
+    } catch (error) {
+        console.error("Could not load books:", error);
+        tbody.innerHTML =
+            '<tr><td colspan="6">Unable to load books. Please check the server.</td></tr>';
+        $("bookCatalogueSubtitle").textContent = "Catalogue could not be loaded";
+        $("totalBooks").textContent = "—";
+    }
+}
+function renderLibraries() {
+    const search = $("librarySearch").value.trim().toLowerCase();
+    const type = $("libraryTypeFilter").value;
+    const filtered = allLibraries.filter(library => {
+        const searchable = [library.libraryName, library.area, library.address, library.libraryType]
+            .join(" ").toLowerCase();
+        return searchable.includes(search) && (!type || library.libraryType === type);
     });
 
-    // BOOK SEARCH
-    const searchInput = document.getElementById("searchInput");
-    const searchButton = document.getElementById("searchButton");
-    const bookTable = document.getElementById("bookTable");
-    const noResults = document.getElementById("noResults");
+    $("libraryGrid").innerHTML = filtered.length ? filtered.map(library => `
+        <article class="library-card">
+            <span class="library-type">${escapeHTML(friendlyType(library.libraryType))}</span>
+            <h3>${escapeHTML(library.libraryName)}</h3>
+            <p class="area">&#128205; ${escapeHTML(library.area || "Area not provided")}</p>
+            <p>${escapeHTML(library.address || "Address not provided")}</p>
+            <p>☎ ${escapeHTML(library.contact || "Contact not available")}</p>
+            ${library.email ? `<p>✉ ${escapeHTML(library.email)}</p>` : ""}
+            ${library.description ? `<p>${escapeHTML(library.description)}</p>` : ""}
+        </article>
+    `).join("") : '<div class="empty">No matching locations found.</div>';
+}
 
-    function searchBooks() {
-        const keyword = searchInput.value.trim().toLowerCase();
-        const rows = bookTable.querySelectorAll("tbody tr");
+function goToSection(sectionId) {
+    const section = $(sectionId);
+    if (!section) return;
+    section.scrollIntoView({behavior:"smooth", block:"start"});
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.toggle("active", link.dataset.section === sectionId);
+    });
+    $("sidebar").classList.remove("open");
+}
 
-        let visibleCount = 0;
+document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click", event => {
+        event.preventDefault();
+        goToSection(link.dataset.section);
+        history.replaceState(null, "", "#" + link.dataset.section);
+    });
+});
 
-        rows.forEach(function(row) {
-            const searchableText = (
-                row.cells[0].innerText + " " +
-                row.cells[1].innerText + " " +
-                row.cells[2].innerText + " " +
-                row.cells[3].innerText
-            ).toLowerCase();
+document.querySelectorAll("[data-go]").forEach(button => {
+    button.addEventListener("click", () => {
+        goToSection(button.dataset.go);
+        if (button.dataset.detail) showInventoryDetails(button.dataset.detail);
+    });
+});
 
-            const matches = searchableText.includes(keyword);
 
-            row.style.display = matches ? "" : "none";
+let inventorySummary = null;
 
-            if (matches) {
-                visibleCount++;
-            }
+async function loadInventorySummary() {
+    try {
+        const response = await fetch("/api/admin/inventory-summary", {
+            credentials: "same-origin"
         });
 
-        noResults.hidden = visibleCount !== 0;
-    }
-
-    searchButton.addEventListener("click", searchBooks);
-    searchInput.addEventListener("input", searchBooks);
-
-    searchInput.addEventListener("keydown", function(event) {
-        if (event.key === "Enter") {
-            searchBooks();
+        if (!response.ok) {
+            throw new Error("Inventory API returned status " + response.status);
         }
+
+        const data = await response.json();
+        inventorySummary = data;
+
+        $("availableCopiesStat").textContent = data.availableCopies;
+        $("unavailableCopiesStat").textContent = data.unavailableCopies;
+
+        $("availableCopiesTotal").textContent = data.availableCopies;
+        $("unavailableCopiesTotal").textContent = data.unavailableCopies;
+
+        $("inventoryNotice").textContent =
+            "Live database inventory: " + data.totalCopies +
+            " total copies across " + data.inventoryRecords +
+            " inventory records.";
+
+    } catch (error) {
+        console.error("Inventory summary error:", error);
+        $("inventoryNotice").textContent =
+            "Unable to load live inventory totals. Please refresh the page.";
+    }
+}
+function showInventoryDetails(type) {
+    const panel = $("inventoryDetails");
+    document.querySelectorAll(".inventory-card").forEach(card => {
+        card.classList.toggle("selected", card.dataset.inventory === type);
     });
+    if (type === "available") {
+        panel.innerHTML = "<strong>Available Copies</strong><br>The dashboard currently displays 36 as a sample figure. Live available-copy records are not yet connected to this page. The sample catalogue below is not a complete availability report.";
+    } else {
+        panel.innerHTML = "<strong>Unavailable Copies</strong><br>The dashboard currently displays 27 as a sample figure. Live unavailable-copy records are not yet connected to this page. A dedicated inventory API is needed to show verified records.";
+    }
+    panel.classList.add("show");
+}
 
-    // START SESSION CHECK
-    verifyAdminSession();
+$("availableCard").addEventListener("click", () => showInventoryDetails("available"));
+$("unavailableCard").addEventListener("click", () => showInventoryDetails("unavailable"));
+
+function filterBooks(value) {
+    const query = value.trim().toLowerCase();
+    let visible = 0;
+    document.querySelectorAll("#bookTable tbody tr").forEach(row => {
+        const match = row.textContent.toLowerCase().includes(query);
+        row.style.display = match ? "" : "none";
+        if (match) visible++;
+    });
+    $("noBookResults").style.display = visible ? "none" : "block";
+}
+
+$("bookSearch").addEventListener("input", event => {
+    filterBooks(event.target.value);
+    $("quickSearch").value = event.target.value;
+});
+$("quickSearch").addEventListener("input", event => {
+    filterBooks(event.target.value);
+    $("bookSearch").value = event.target.value;
+    goToSection("books");
+});
+$("librarySearch").addEventListener("input", renderLibraries);
+$("libraryTypeFilter").addEventListener("change", renderLibraries);
+
+$("mobileMenu").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+
+$("logoutButton").addEventListener("click", async () => {
+    if (!confirm("Are you sure you want to sign out?")) return;
+    try {
+        const response = await fetch("/api/logout", {
+            method:"POST",
+            credentials:"same-origin"
+        });
+        if (!response.ok) throw new Error("Logout request failed");
+        window.location.replace("/login.html");
+    } catch (error) {
+        console.error("Logout failed:", error);
+        alert("Sign out failed. Please try again.");
+    }
+});
+
+(async function initializeDashboard() {
+    const authenticated = await verifyAdminSession();
+    if (!authenticated) return;
+    await loadLibraries();
+    await loadInventorySummary();
+        loadBooks();
+    if (location.hash) {
+        const target = location.hash.substring(1);
+        if ($(target)) setTimeout(() => goToSection(target), 100);
+    }
+})();
 </script>
-
 </body>
 </html>
+

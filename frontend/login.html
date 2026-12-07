@@ -1,122 +1,105 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login | Library Management</title>
+    <title>Admin Login | LibraryHub</title>
     <link rel="stylesheet" href="login.css">
 </head>
 <body>
-
-    <div class="login-container">
-
-        <div class="login-card">
-
-            <div class="logo">📚</div>
-
-            <h1>Library Management</h1>
-            <p class="subtitle">Admin Login Portal</p>
-
-            <form id="loginForm">
-
-                <div class="form-group">
-                    <label for="username">Username</label>
-                    <input
-                        type="text"
-                        id="username"
-                        name="username"
-                        placeholder="Enter your username"
-                        autocomplete="username"
-                        required>
-                </div>
-
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Enter your password"
-                        autocomplete="current-password"
-                        required>
-                </div>
-
-                <p id="errorMessage"></p>
-
-                <button type="submit" id="loginButton">
-                    Login
-                </button>
-
-            </form>
-
-            <p class="footer-text">
-                Advanced Multi-Library Management System
+    <main class="auth-layout">
+        <section class="brand-panel">
+            <div class="brand-logo">LH</div>
+            <p class="eyebrow">ADVANCED MULTI-LIBRARY SYSTEM</p>
+            <h1>One platform.<br>Many possibilities.</h1>
+            <p class="brand-description">
+                Manage libraries, books, inventory and members
+                through one intelligent management platform.
             </p>
+            <div class="brand-footer">LIBRARYHUB · MANAGEMENT SYSTEM</div>
+        </section>
 
-        </div>
+        <section class="form-panel">
+            <div class="auth-card">
+                <div class="mobile-logo">LH <span>LibraryHub</span></div>
+                <p class="eyebrow blue">ADMINISTRATOR ACCESS</p>
+                <h2>Welcome back</h2>
+                <p class="muted">Sign in to access your administration dashboard.</p>
 
-    </div>
+                <form id="loginForm">
+                    <label for="username">Username</label>
+                    <input id="username" name="username" type="text"
+                           placeholder="Enter admin username" required autocomplete="username">
+
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password"
+                           placeholder="Enter your password" required autocomplete="current-password">
+
+                    <p id="errorMessage" class="message" role="alert"></p>
+                    <button id="loginButton" type="submit">Sign In to Dashboard</button>
+                </form>
+
+                <div class="portal-link">
+                    Are you a library member?
+                    <a href="/user-login.html">Member Login / Sign Up</a>
+                </div>
+                <p class="secure-note">Protected administrator access</p>
+            </div>
+        </section>
+    </main>
 
     <script>
-        const loginForm = document.getElementById("loginForm");
-        const errorMessage = document.getElementById("errorMessage");
-        const loginButton = document.getElementById("loginButton");
+    const form = document.getElementById("loginForm");
+    const errorMessage = document.getElementById("errorMessage");
+    const loginButton = document.getElementById("loginButton");
 
-        fetch("/api/me")
-            .then(response => {
-                if (response.ok) {
-                    window.location.href = "/";
-                }
-            })
-            .catch(() => {});
-
-        loginForm.addEventListener("submit", async function(event) {
-
-            event.preventDefault();
-
-            errorMessage.textContent = "";
-            loginButton.disabled = true;
-            loginButton.textContent = "Logging in...";
-
-            const username = document.getElementById("username").value;
-            const password = document.getElementById("password").value;
-
-            try {
-
-                const response = await fetch("/api/login", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/x-www-form-urlencoded"
-                    },
-                    body: new URLSearchParams({
-                        username: username,
-                        password: password
-                    })
-                });
-
-                const result = await response.json();
-
-                if (response.ok) {
-                    window.location.href = "/";
-                } else {
-                    errorMessage.textContent =
-                        result.message || "Login failed.";
-                }
-
-            } catch (error) {
-
-                errorMessage.textContent =
-                    "Server connection failed. Please try again.";
-
-            } finally {
-
-                loginButton.disabled = false;
-                loginButton.textContent = "Login";
-
+    async function checkSession() {
+        try {
+            const response = await fetch("/api/me");
+            if (response.ok) {
+                const data = await response.json();
+                if (data.role === "ADMIN") location.replace("/index.html");
+                else if (data.role === "USER") location.replace("/user-dashboard.html");
             }
-        });
-    </script>
+        } catch (error) {
+            errorMessage.textContent = "Cannot connect to the server.";
+        }
+    }
 
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        errorMessage.textContent = "";
+        loginButton.disabled = true;
+        loginButton.textContent = "Signing in...";
+
+        try {
+            const body = new URLSearchParams({
+                username: document.getElementById("username").value.trim(),
+                password: document.getElementById("password").value
+            });
+
+            const response = await fetch("/api/login", {
+                method: "POST",
+                headers: {"Content-Type": "application/x-www-form-urlencoded"},
+                body: body.toString()
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                location.replace("/index.html");
+            } else {
+                errorMessage.textContent = data.message || "Login failed.";
+            }
+        } catch (error) {
+            errorMessage.textContent = "Server connection failed. Check that Java Server is running.";
+        } finally {
+            loginButton.disabled = false;
+            loginButton.textContent = "Sign In to Dashboard";
+        }
+    });
+
+    checkSession();
+    </script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+.git/
+.github/
+.vscode/
+*.class
+*.bak
+*.backup
+*.sql
+*-backup.*
+Server-backup.txt

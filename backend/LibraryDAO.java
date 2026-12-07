@@ -1,32 +1,30 @@
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class LibraryDAO {
 
-    
     public boolean addLibrary(Library library) throws SQLException {
 
         String sql = "INSERT INTO libraries " +
-                "(library_name, area, address, contact_number, email, description) " +
-                "VALUES (?, ?, ?, ?, ?, ?)";
+                "(library_name, library_type, area, address, contact_number, email, description) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, library.getLibraryName());
-            ps.setString(2, library.getArea());
-            ps.setString(3, library.getAddress());
-            ps.setString(4, library.getContactNumber());
-            ps.setString(5, library.getEmail());
-            ps.setString(6, library.getDescription());
+            ps.setString(2, library.getLibraryType());
+            ps.setString(3, library.getArea());
+            ps.setString(4, library.getAddress());
+            ps.setString(5, library.getContactNumber());
+            ps.setString(6, library.getEmail());
+            ps.setString(7, library.getDescription());
 
             return ps.executeUpdate() > 0;
         }
     }
 
-    
     public List<Library> getAllLibraries() throws SQLException {
 
         List<Library> libraries = new ArrayList<>();
@@ -42,6 +40,7 @@ public class LibraryDAO {
                 Library library = new Library(
                         rs.getInt("library_id"),
                         rs.getString("library_name"),
+                        rs.getString("library_type"),
                         rs.getString("area"),
                         rs.getString("address"),
                         rs.getString("contact_number"),
@@ -56,7 +55,6 @@ public class LibraryDAO {
         return libraries;
     }
 
-   
     public Library getLibraryById(int libraryId) throws SQLException {
 
         String sql = "SELECT * FROM libraries WHERE library_id = ?";
@@ -73,6 +71,7 @@ public class LibraryDAO {
                     return new Library(
                             rs.getInt("library_id"),
                             rs.getString("library_name"),
+                            rs.getString("library_type"),
                             rs.getString("area"),
                             rs.getString("address"),
                             rs.getString("contact_number"),
@@ -86,11 +85,10 @@ public class LibraryDAO {
         return null;
     }
 
-   
     public boolean updateLibrary(Library library) throws SQLException {
 
         String sql = "UPDATE libraries SET " +
-                "library_name = ?, area = ?, address = ?, " +
+                "library_name = ?, library_type = ?, area = ?, address = ?, " +
                 "contact_number = ?, email = ?, description = ? " +
                 "WHERE library_id = ?";
 
@@ -98,18 +96,18 @@ public class LibraryDAO {
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, library.getLibraryName());
-            ps.setString(2, library.getArea());
-            ps.setString(3, library.getAddress());
-            ps.setString(4, library.getContactNumber());
-            ps.setString(5, library.getEmail());
-            ps.setString(6, library.getDescription());
-            ps.setInt(7, library.getLibraryId());
+            ps.setString(2, library.getLibraryType());
+            ps.setString(3, library.getArea());
+            ps.setString(4, library.getAddress());
+            ps.setString(5, library.getContactNumber());
+            ps.setString(6, library.getEmail());
+            ps.setString(7, library.getDescription());
+            ps.setInt(8, library.getLibraryId());
 
             return ps.executeUpdate() > 0;
         }
     }
 
-    
     public boolean deleteLibrary(int libraryId) throws SQLException {
 
         String sql = "DELETE FROM libraries WHERE library_id = ?";

@@ -3,6 +3,7 @@ public class Library {
 
     private int libraryId;
     private String libraryName;
+    private String libraryType;
     private String area;
     private String address;
     private String contactNumber;
@@ -10,15 +11,28 @@ public class Library {
     private String description;
 
     public Library() {
+        this.libraryType = "PRIVATE_LIBRARY";
     }
 
+    // Backward-compatible constructor
     public Library(int libraryId, String libraryName,
                    String area, String address,
                    String contactNumber, String email,
                    String description) {
 
+        this(libraryId, libraryName, "PRIVATE_LIBRARY",
+             area, address, contactNumber, email, description);
+    }
+
+    // Constructor with library type
+    public Library(int libraryId, String libraryName,
+                   String libraryType, String area,
+                   String address, String contactNumber,
+                   String email, String description) {
+
         this.libraryId = libraryId;
         this.libraryName = libraryName;
+        this.libraryType = libraryType;
         this.area = area;
         this.address = address;
         this.contactNumber = contactNumber;
@@ -40,6 +54,14 @@ public class Library {
 
     public void setLibraryName(String libraryName) {
         this.libraryName = libraryName;
+    }
+
+    public String getLibraryType() {
+        return libraryType;
+    }
+
+    public void setLibraryType(String libraryType) {
+        this.libraryType = libraryType;
     }
 
     public String getArea() {

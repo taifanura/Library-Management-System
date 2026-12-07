@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Dashboard | LibraryHub</title>
+<link rel="stylesheet" href="login.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #f2f6fc;
+    color: #1b3152;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard-wrap {
+    width: min(1200px, 94%);
+    margin: 35px auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 27px 32px;
+    border-radius: 20px;
+    color: white;
+    background: linear-gradient(115deg, #102d59, #287fca);
+    box-shadow: 0 14px 35px rgba(25,70,130,.17);
+}
+
+.header h1 { margin: 8px 0; font-size: 27px; }
+.header p { margin: 0; color: #d6e9ff; }
+
+.logout {
+    border: 1px solid #ffffff80;
+    border-radius: 10px;
+    padding: 12px 20px;
+    color: white;
+    background: #ffffff20;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.section-title {
+    margin: 32px 0 16px;
+    color: #173b6b;
+    font-size: 21px;
+}
+
+.welcome {
+    margin-top: 25px;
+    padding: 27px;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 8px 25px #173b6b0c;
+}
+
+.welcome h2 { margin: 0 0 10px; }
+.welcome p { color: #718097; line-height: 1.7; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.stat-card {
+    padding: 22px;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 8px 25px #173b6b0c;
+}
+
+.stat-card span {
+    color: #718097;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    margin: 12px 0 0;
+    color: #1766b2;
+    font-size: 30px;
+}
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.library-card {
+    padding: 22px;
+    border: 1px solid #e3ebf5;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 8px 25px #173b6b0c;
+}
+
+.library-card h3 {
+    margin: 0 0 12px;
+    color: #1766b2;
+}
+
+.library-card p {
+    margin: 8px 0;
+    color: #65758c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.library-card .count {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 11px;
+    border-radius: 8px;
+    background: #e8f3ff;
+    color: #1766b2;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.search-box {
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 14px 17px;
+    border: 1px solid #dce6f2;
+    border-radius: 11px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box:focus { border-color: #287fca; }
+
+.table-wrap {
+    overflow-x: auto;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 8px 25px #173b6b0c;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #edf1f6;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    color: #315578;
+    background: #edf5ff;
+}
+
+td { color: #5e6e83; }
+
+.available {
+    color: #138451;
+    font-weight: bold;
+}
+
+.unavailable {
+    color: #c04b4b;
+    font-weight: bold;
+}
+
+.message {
+    margin: 15px 0;
+    color: #c04444;
+}
+
+.empty {
+    padding: 25px;
+    text-align: center;
+    color: #718097;
+}
+
+.footer {
+    padding: 25px;
+    text-align: center;
+    color: #8492a6;
+    font-size: 12px;
+}
+
+@media(max-width:800px) {
+    .library-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: 1fr; }
+}
+
+@media(max-width:550px) {
+    .header { align-items: flex-start; flex-direction: column; }
+    .library-grid { grid-template-columns: 1fr; }
+    .dashboard-wrap { width: 92%; }
+}
+</style>
+</head>
+
+<body>
+<main class="dashboard-wrap">
+
+<header class="header">
+    <div>
+        <p>LIBRARYHUB · MEMBER PORTAL</p>
+        <h1>Member Dashboard</h1>
+        <p>Explore libraries and discover available books.</p>
+    </div>
+    <button class="logout" id="logoutButton">Sign Out</button>
+</header>
+
+<section class="welcome">
+    <h2>Welcome, <span id="memberName">Member</span>!</h2>
+    <p>Your LibraryHub member account is active. Explore the libraries, search books and check their availability.</p>
+    <p id="dashboardMessage" class="message"></p>
+</section>
+
+<h2 class="section-title">Your Library Overview</h2>
+
+<section class="stats">
+    <div class="stat-card">
+        <span>Available Libraries</span>
+        <h2 id="libraryCount">0</h2>
+    </div>
+    <div class="stat-card">
+        <span>Unique Book Titles</span>
+        <h2 id="bookCount">0</h2>
+    </div>
+    <div class="stat-card">
+        <span>Available Copies</span>
+        <h2 id="availableCount">0</h2>
+    </div>
+</section>
+
+<h2 class="section-title">Explore Our Libraries</h2>
+<section class="library-grid" id="libraryGrid">
+    <div class="empty">Loading libraries...</div>
+</section>
+
+<h2 class="section-title">Book Catalogue</h2>
+<input
+    type="search"
+    id="bookSearch"
+    class="search-box"
+    placeholder="Search by title, author, category, language, ISBN, code or library..."
+>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+    <th>Book Title</th>
+    <th>Author</th>
+    <th>Category</th>
+    <th>Language</th>
+    <th>Book Code</th>
+    <th>Library</th>
+    <th>Available</th>
+    <th>Total Copies</th>
+    <th>Price (BDT)</th>
+</tr>
+</thead>
+<tbody id="bookTable">
+<tr><td colspan="9" class="empty">Loading book catalogue...</td></tr>
+</tbody>
+</table>
+</div>
+
+<footer class="footer">LibraryHub · Advanced Multi-Library Management System</footer>
+</main>
+
+<script>
+let catalogueItems = [];
+
+function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(ch) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[ch];
+    });
+}
+
+function loadLibraries(items) {
+    const libraries = new Map();
+
+    items.forEach(item => {
+        if (!libraries.has(item.libraryId)) {
+            libraries.set(item.libraryId, {
+                name: item.libraryName,
+                area: item.area,
+                address: item.address,
+                contact: item.contact,
+                books: new Set()
+            });
+        }
+
+        if (item.bookId !== null && item.bookId !== undefined) {
+            libraries.get(item.libraryId).books.add(item.bookId);
+        }
+    });
+
+    document.getElementById("libraryCount").textContent = libraries.size;
+
+    const grid = document.getElementById("libraryGrid");
+
+    if (libraries.size === 0) {
+        grid.innerHTML = '<div class="empty">No libraries found.</div>';
+        return;
+    }
+
+    grid.innerHTML = Array.from(libraries.values()).map(lib => `
+        <article class="library-card">
+            <h3>${safe(lib.name)}</h3>
+            <p><strong>Area:</strong> ${safe(lib.area || "Not specified")}</p>
+            <p><strong>Address:</strong> ${safe(lib.address || "Not specified")}</p>
+            <p><strong>Contact:</strong> ${safe(lib.contact || "Not available")}</p>
+            <span class="count">${lib.books.size} Book Titles</span>
+        </article>
+    `).join("");
+}
+
+function loadStats(items) {
+    const titles = new Set();
+    let available = 0;
+
+    items.forEach(item => {
+        if (item.bookId !== null && item.bookId !== undefined) {
+            titles.add(item.bookId);
+            available += Number(item.availableCopies || 0);
+        }
+    });
+
+    document.getElementById("bookCount").textContent = titles.size;
+    document.getElementById("availableCount").textContent = available;
+}
+
+function renderBooks(searchText = "") {
+    const tbody = document.getElementById("bookTable");
+    const query = searchText.toLowerCase().trim();
+
+    const filtered = catalogueItems.filter(item => {
+        if (item.bookId === null || item.bookId === undefined) return false;
+
+        const searchable = [
+            item.title,
+            item.author,
+            item.category,
+            item.language,
+            item.isbn,
+            item.bookCode,
+            item.libraryName,
+            item.area
+        ].join(" ").toLowerCase();
+
+        return searchable.includes(query);
+    });
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="empty">No matching books found.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = filtered.map(item => {
+        const available = Number(item.availableCopies || 0);
+        const status = available > 0 ? "available" : "unavailable";
+
+        return `
+        <tr>
+            <td><strong>${safe(item.title)}</strong></td>
+            <td>${safe(item.author)}</td>
+            <td>${safe(item.category)}</td>
+            <td>${safe(item.language || "Not specified")}</td>
+            <td>${safe(item.bookCode)}</td>
+            <td>${safe(item.libraryName)}</td>
+            <td class="${status}">${available > 0 ? available + " Available" : "Unavailable"}</td>
+            <td>${Number(item.totalCopies || 0)}</td>
+            <td>${item.bookPrice == null ? "N/A" : Number(item.bookPrice).toLocaleString("en-BD")}</td>
+        </tr>`;
+    }).join("");
+}
+
+async function loadMember() {
+    const message = document.getElementById("dashboardMessage");
+
+    try {
+        const response = await fetch("/api/me");
+
+        if (!response.ok) {
+            location.replace("/user-login.html");
+            return;
+        }
+
+        const member = await response.json();
+
+        if (member.role !== "USER") {
+            location.replace("/login.html");
+            return;
+        }
+
+        document.getElementById("memberName").textContent = member.username;
+
+        const catalogueResponse = await fetch("/api/member/catalogue");
+
+        if (catalogueResponse.status === 401) {
+            location.replace("/user-login.html");
+            return;
+        }
+
+        if (!catalogueResponse.ok) {
+            throw new Error("Could not load library catalogue.");
+        }
+
+        const data = await catalogueResponse.json();
+        catalogueItems = data.items || [];
+
+        loadLibraries(catalogueItems);
+        loadStats(catalogueItems);
+        renderBooks();
+
+    } catch (error) {
+        message.textContent = error.message || "Unable to load dashboard. Please refresh.";
+        document.getElementById("libraryGrid").innerHTML =
+            '<div class="empty">Unable to load libraries.</div>';
+        document.getElementById("bookTable").innerHTML =
+            '<tr><td colspan="9" class="empty">Unable to load books.</td></tr>';
+    }
+}
+
+document.getElementById("bookSearch").addEventListener("input", function() {
+    renderBooks(this.value);
+});
+
+document.getElementById("logoutButton").addEventListener("click", async function() {
+    this.disabled = true;
+    this.textContent = "Signing out...";
+
+    try {
+        await fetch("/api/logout", { method: "POST" });
+    } finally {
+        location.replace("/user-login.html");
+    }
+});
+
+loadMember();
+</script>
+</body>
+</html>

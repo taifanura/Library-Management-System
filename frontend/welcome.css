@@ -1,0 +1,274 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #edf5ff;
+    background: #071426;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    background:
+        radial-gradient(ellipse at 50% 0%, #173e68 0%, transparent 48%),
+        linear-gradient(135deg, #071426, #0b1c33 55%, #101d38);
+}
+
+.background-glow {
+    position: fixed;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .22;
+    pointer-events: none;
+}
+
+.glow-one {
+    background: #2388e8;
+    top: 12%;
+    left: -180px;
+}
+
+.glow-two {
+    background: #5367df;
+    right: -180px;
+    bottom: 5%;
+}
+
+.welcome-container {
+    width: min(1120px, 90%);
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+.topbar {
+    min-height: 92px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -.7px;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #51b7ff, #4366e8);
+    box-shadow: 0 8px 24px #277de65c;
+    font-size: 16px;
+}
+
+.brand-light {
+    color: #75c4ff;
+}
+
+.top-label, .eyebrow, .card-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #91a9c8;
+}
+
+.hero {
+    text-align: center;
+    padding: 76px 16px 48px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #8bcaff;
+}
+
+.eyebrow span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #55c4ff;
+    box-shadow: 0 0 12px #55c4ff;
+}
+
+.hero h1 {
+    margin-top: 22px;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+    font-weight: 750;
+}
+
+.hero h1 span {
+    color: #75bdff;
+}
+
+.intro {
+    max-width: 570px;
+    margin: 20px auto 0;
+    color: #a8bad1;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.access-section {
+    padding-bottom: 62px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    letter-spacing: -.4px;
+}
+
+.section-heading p {
+    color: #91a5c0;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.access-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.access-card {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    padding: 27px 25px;
+    border: 1px solid rgba(159,194,235,.17);
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    text-decoration: none;
+    color: #f4f8ff;
+    box-shadow: 0 18px 45px rgba(0,0,0,.13);
+    transition: transform .25s ease, border-color .25s ease, background .25s ease;
+}
+
+.access-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(105,183,255,.65);
+    background: linear-gradient(145deg, rgba(67,139,218,.22), rgba(255,255,255,.055));
+}
+
+.card-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    color: #8bceff;
+    background: rgba(68,153,238,.15);
+    border: 1px solid rgba(107,184,255,.2);
+    margin-bottom: 22px;
+}
+
+.card-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.card-tag {
+    font-size: 9px;
+    color: #83b8e9;
+    letter-spacing: 1.6px;
+}
+
+.access-card h3 {
+    font-size: 20px;
+    margin-top: 9px;
+}
+
+.access-card p {
+    color: #a8bad1;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+.card-link {
+    margin-top: auto;
+    padding-top: 24px;
+    color: #82c8ff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-link b {
+    margin-left: 5px;
+    font-size: 17px;
+}
+
+.signup-card {
+    border-color: rgba(102,145,255,.27);
+}
+
+footer {
+    border-top: 1px solid rgba(255,255,255,.10);
+    padding: 23px 0 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #7188a6;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 760px) {
+    .topbar {
+        min-height: 75px;
+    }
+
+    .top-label {
+        font-size: 8px;
+        letter-spacing: 1px;
+        text-align: right;
+    }
+
+    .hero {
+        padding: 58px 8px 38px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .access-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .access-card {
+        min-height: 225px;
+    }
+
+    footer {
+        flex-direction: column;
+        line-height: 1.7;
+    }
+}

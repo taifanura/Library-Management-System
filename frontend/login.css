@@ -1,103 +1,282 @@
-{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #eaf2ff, #f7faff);
     min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #172b4d;
+    background: linear-gradient(135deg, #eaf3ff, #d9e9ff 50%, #f4f8ff);
+}
+
+.auth-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 35px;
+    gap: 30px;
+}
+
+.brand-panel {
+    position: relative;
     display: flex;
+    flex-direction: column;
     justify-content: center;
-    align-items: center;
+    padding: 9%;
+    overflow: hidden;
+    border-radius: 28px;
+    color: white;
+    background: linear-gradient(145deg, #102c63, #1763b5 65%, #3898dc);
+    box-shadow: 0 24px 65px rgba(24, 76, 145, .22);
 }
 
-.login-container {
-    width: 100%;
-    padding: 20px;
+.brand-panel::before,
+.brand-panel::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+    width: 420px;
+    height: 420px;
+    right: -180px;
+    top: -150px;
 }
 
-.login-card {
-    max-width: 420px;
-    margin: auto;
-    padding: 40px 35px;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+.brand-panel::after {
+    width: 300px;
+    height: 300px;
+    right: -100px;
+    top: auto;
+    bottom: -150px;
 }
 
-.logo {
-    font-size: 45px;
-    text-align: center;
-    margin-bottom: 15px;
+.brand-logo {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 48px;
+    border-radius: 17px;
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.3);
+    font-size: 22px;
+    font-weight: 800;
 }
 
-h1 {
-    color: #173b70;
-    font-size: 25px;
-    text-align: center;
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: #b8d9ff;
+    margin-bottom: 18px;
 }
 
-.subtitle {
-    color: #777;
-    text-align: center;
-    margin: 10px 0 30px;
+.brand-panel h1 {
+    font-size: clamp(34px, 4vw, 54px);
+    line-height: 1.13;
+    margin-bottom: 22px;
 }
 
-.form-group {
-    margin-bottom: 20px;
-}
-
-label {
-    display: block;
-    color: #333;
-    margin-bottom: 8px;
-    font-weight: bold;
-}
-
-input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #d5dce8;
-    border-radius: 8px;
-    outline: none;
+.brand-description {
+    max-width: 430px;
+    line-height: 1.8;
+    color: #d6e7ff;
     font-size: 15px;
 }
 
-input:focus {
-    border-color: #2463b5;
+.brand-footer {
+    position: absolute;
+    bottom: 38px;
+    left: 9%;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #c1dcff;
 }
 
-button {
-    width: 100%;
-    padding: 14px;
-    background: #2463b5;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
+.form-panel {
+    display: grid;
+    place-items: center;
+    padding: 25px;
 }
 
-button:hover {
-    background: #174b91;
+.auth-card {
+    width: min(100%, 440px);
+    padding: 44px;
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 25px;
+    background: rgba(255,255,255,.76);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(37, 83, 145, .12);
 }
 
-button:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
+.eyebrow.blue {
+    color: #2875c5;
+    margin-bottom: 12px;
 }
 
-#errorMessage {
-    color: #dc2626;
+.auth-card h2 {
+    font-size: 31px;
+    margin-bottom: 9px;
+    color: #15345e;
+}
+
+.muted {
+    color: #75849b;
     font-size: 14px;
-    margin-bottom: 15px;
+    line-height: 1.6;
+    margin-bottom: 30px;
 }
 
-.footer-text {
-    color: #888;
-    font-size: 12px;
+.auth-card label {
+    display: block;
+    margin: 19px 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #344c6c;
+}
+
+.auth-card input {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    border: 1px solid #dce6f3;
+    border-radius: 11px;
+    outline: none;
+    background: rgba(255,255,255,.9);
+    color: #18375f;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.auth-card input:focus {
+    border-color: #3987d4;
+    box-shadow: 0 0 0 4px rgba(57,135,212,.12);
+}
+
+.auth-card button {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 22px;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #174d91, #287fca);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(36, 105, 180, .2);
+}
+
+.auth-card button:hover {
+    filter: brightness(1.08);
+}
+
+.auth-card button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.message {
+    min-height: 18px;
+    margin-top: 12px;
+    color: #c03945;
+    font-size: 13px;
+}
+
+.portal-link {
+    margin-top: 27px;
+    padding-top: 22px;
+    border-top: 1px solid #e6edf6;
     text-align: center;
+    color: #718097;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.portal-link a,
+.text-link {
+    color: #176bc0;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.portal-link a:hover,
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.secure-note {
     margin-top: 25px;
+    text-align: center;
+    font-size: 11px;
+    color: #96a4b7;
+}
+
+.mobile-logo {
+    display: none;
+    color: #1b5d9f;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 30px;
+}
+
+.mobile-logo span {
+    font-size: 15px;
+}
+
+.tabs {
+    display: flex;
+    gap: 7px;
+    padding: 5px;
+    margin: 22px 0;
+    border-radius: 12px;
+    background: #eaf1fa;
+}
+
+.tabs button {
+    flex: 1;
+    min-height: 42px;
+    margin: 0;
+    color: #60738d;
+    background: transparent;
+    box-shadow: none;
+}
+
+.tabs button.active {
+    color: #15599c;
+    background: white;
+    box-shadow: 0 3px 10px rgba(30,70,120,.09);
+}
+
+.success-message {
+    color: #16834f;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 850px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .brand-panel {
+        display: none;
+    }
+
+    .form-panel {
+        padding: 12px 0;
+    }
+
+    .auth-card {
+        padding: 30px 24px;
+    }
+
+    .mobile-logo {
+        display: block;
+    }
 }

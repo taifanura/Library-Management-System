@@ -1,4 +1,5 @@
 
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -12,13 +13,11 @@ public class UserDAO {
         String sql = "SELECT password_hash FROM users WHERE username = ?";
 
         try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement =
-                     connection.prepareStatement(sql)) {
+             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, username);
 
             try (ResultSet result = statement.executeQuery()) {
-
                 if (result.next()) {
                     return result.getString("password_hash");
                 }
@@ -34,8 +33,7 @@ public class UserDAO {
         String sql = "SELECT user_id FROM users WHERE username = ?";
 
         try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement =
-                     connection.prepareStatement(sql)) {
+             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, username);
 
@@ -51,14 +49,38 @@ public class UserDAO {
         String sql = "SELECT user_id FROM users WHERE email = ?";
 
         try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement =
-                     connection.prepareStatement(sql)) {
+             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, email);
 
             try (ResultSet result = statement.executeQuery()) {
                 return result.next();
             }
+        }
+    }
+
+    public String generateUsername() throws SQLException {
+
+        String sql = "SELECT MAX(user_id) AS last_id FROM users";
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql);
+             ResultSet result = statement.executeQuery()) {
+
+            int nextId = 1001;
+
+            if (result.next()) {
+                nextId = Math.max(1001, result.getInt("last_id") + 1001);
+            }
+
+            String username;
+
+            do {
+                username = "member" + nextId;
+                nextId++;
+            } while (usernameExists(username));
+
+            return username;
         }
     }
 
@@ -71,8 +93,7 @@ public class UserDAO {
                 + "VALUES (?, ?, ?, ?)";
 
         try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement =
-                     connection.prepareStatement(sql)) {
+             PreparedStatement statement = connection.prepareStatement(sql)) {
 
             statement.setString(1, username);
             statement.setString(2, passwordHash);

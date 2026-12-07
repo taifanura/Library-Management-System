@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Portal | LibraryHub</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+<main class="auth-layout">
+    <section class="brand-panel">
+        <div class="brand-logo">LH</div>
+        <p class="eyebrow">YOUR LIBRARY MEMBERSHIP</p>
+        <h1>Discover more.<br>Read beyond.</h1>
+        <p class="brand-description">
+            Access your member account and explore the LibraryHub experience.
+            Your reading journey starts here.
+        </p>
+        <div class="brand-footer">LIBRARYHUB Â· MEMBER PORTAL</div>
+    </section>
+
+    <section class="form-panel">
+        <div class="auth-card">
+            <div class="mobile-logo">LH <span>LibraryHub</span></div>
+            <p class="eyebrow blue">MEMBER ACCESS</p>
+            <h2 id="pageTitle">Welcome back</h2>
+            <p class="muted" id="pageSubtitle">Sign in to your library member account.</p>
+
+            <div class="tabs">
+                <button type="button" id="loginTab" class="active">Member Login</button>
+                <button type="button" id="signupTab">Create Account</button>
+            </div>
+
+            <form id="memberLoginForm">
+                <label for="memberUsername">Username</label>
+                <input id="memberUsername" type="text"
+                       placeholder="Enter your username"
+                       required autocomplete="username">
+
+                <label for="memberPassword">Password</label>
+                <input id="memberPassword" type="password"
+                       placeholder="Enter your password"
+                       required autocomplete="current-password">
+
+                <p id="loginMessage" class="message" role="alert"></p>
+                <button id="memberLoginButton" type="submit">Sign In</button>
+            </form>
+
+            <form id="memberSignupForm" hidden>
+                <label for="fullName">Full Name</label>
+                <input id="fullName" type="text" maxlength="100"
+                       placeholder="Enter your full name"
+                       required autocomplete="name">
+
+                <label for="newUsername">Choose Your Username</label>
+                <input id="newUsername" type="text" minlength="3"
+                       maxlength="30" pattern="[A-Za-z][A-Za-z0-9_]{2,29}"
+                       placeholder="e.g. naeem123"
+                       title="3-30 characters. Start with a letter; use letters, numbers or underscores."
+                       required autocomplete="username">
+                <small>3-30 characters. Letters, numbers and underscores only.</small>
+
+                <label for="email">Email Address</label>
+                <input id="email" type="email" maxlength="100"
+                       placeholder="Enter your email"
+                       required autocomplete="email">
+
+                <label for="newPassword">Password</label>
+                <input id="newPassword" type="password" minlength="8"
+                       placeholder="At least 8 characters"
+                       required autocomplete="new-password">
+
+                <p id="signupMessage" class="message" role="alert"></p>
+                <button id="signupButton" type="submit">Create Member Account</button>
+                <p id="generatedUsername" class="success-message"></p>
+            </form>
+
+            <div class="portal-link">
+                Are you an administrator?
+                <a href="/login.html">Admin Login</a>
+            </div>
+            <p class="secure-note">Secure member account access</p>
+        </div>
+    </section>
+</main>
+
+<script>
+const loginTab = document.getElementById("loginTab");
+const signupTab = document.getElementById("signupTab");
+const loginForm = document.getElementById("memberLoginForm");
+const signupForm = document.getElementById("memberSignupForm");
+const pageTitle = document.getElementById("pageTitle");
+const pageSubtitle = document.getElementById("pageSubtitle");
+
+function showTab(tab) {
+    const isLogin = tab === "login";
+    loginForm.hidden = !isLogin;
+    signupForm.hidden = isLogin;
+    loginTab.classList.toggle("active", isLogin);
+    signupTab.classList.toggle("active", !isLogin);
+    pageTitle.textContent = isLogin ? "Welcome back" : "Join LibraryHub";
+    pageSubtitle.textContent = isLogin
+        ? "Sign in to your library member account."
+        : "Choose your own username and create your account.";
+}
+
+loginTab.addEventListener("click", () => showTab("login"));
+signupTab.addEventListener("click", () => showTab("signup"));
+
+async function checkSession() {
+    try {
+        const response = await fetch("/api/me");
+        if (response.ok) {
+            const data = await response.json();
+            if (data.role === "USER") location.replace("/user-dashboard.html");
+            if (data.role === "ADMIN") location.replace("/index.html");
+        }
+    } catch (error) {
+        document.getElementById("loginMessage").textContent =
+            "Cannot connect to server. Please try again.";
+    }
+}
+
+loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("loginMessage");
+    const button = document.getElementById("memberLoginButton");
+
+    message.textContent = "";
+    button.disabled = true;
+    button.textContent = "Signing in...";
+
+    try {
+        const body = new URLSearchParams({
+            username: document.getElementById("memberUsername").value.trim(),
+            password: document.getElementById("memberPassword").value
+        });
+
+        const response = await fetch("/api/user/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/x-www-form-urlencoded"},
+            body: body.toString()
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+            location.replace("/user-dashboard.html");
+        } else {
+            message.textContent = data.message || "Invalid username or password.";
+        }
+    } catch (error) {
+        message.textContent = "Server connection failed. Please try again.";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Sign In";
+    }
+});
+
+signupForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("signupMessage");
+    const usernameResult = document.getElementById("generatedUsername");
+    const button = document.getElementById("signupButton");
+
+    message.textContent = "";
+    usernameResult.textContent = "";
+    button.disabled = true;
+    button.textContent = "Creating account...";
+
+    try {
+        const body = new URLSearchParams({
+            fullName: document.getElementById("fullName").value.trim(),
+            username: document.getElementById("newUsername").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("newPassword").value
+        });
+
+        const response = await fetch("/api/signup", {
+            method: "POST",
+            headers: {"Content-Type": "application/x-www-form-urlencoded"},
+            body: body.toString()
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+            usernameResult.textContent =
+                "Account created successfully! Your username is: " +
+                data.username + ". Please remember your username for login.";
+
+            signupForm.reset();
+        } else {
+            message.textContent = data.message || "Registration failed.";
+        }
+    } catch (error) {
+        message.textContent = "Server connection failed. Please try again.";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Create Member Account";
+    }
+});
+
+if (location.hash === "#signup") showTab("signup");
+checkSession();
+</script>
+</body>
+</html>
