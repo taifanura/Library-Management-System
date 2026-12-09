@@ -3,205 +3,536 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Member Dashboard | LibraryHub</title>
+<meta name="theme-color" content="#123d78">
+<title>LibraryHub | Member Portal</title>
 <link rel="stylesheet" href="login.css">
 
 <style>
-* { box-sizing: border-box; }
+:root {
+    --navy:#102e59;
+    --blue:#1769bd;
+    --bright:#3188e8;
+    --sky:#eaf4ff;
+    --ink:#1b3152;
+    --muted:#718198;
+    --line:#e6edf6;
+    --white:#fff;
+    --green:#13865b;
+    --red:#c34c59;
+    --shadow:0 12px 32px rgba(29,73,127,.08);
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+    margin:0;
+    color:var(--ink);
+    background:#f4f8fd;
+    font-family:Arial,Helvetica,sans-serif;
+}
+button,input,select {font:inherit}
+button {cursor:pointer}
+.dashboard-wrap {width:min(1320px,94%);margin:24px auto 0}
+
+/* Header */
+.topbar {
+    display:flex;justify-content:space-between;align-items:center;
+    gap:20px;padding:17px 25px;background:#fff;border:1px solid var(--line);
+    border-radius:17px;box-shadow:var(--shadow);
+}
+.brand {display:flex;align-items:center;gap:12px}
+.brand-icon {
+    width:45px;height:45px;display:grid;place-items:center;
+    border-radius:13px;color:white;font-size:23px;
+    background:linear-gradient(135deg,#12396f,#328ce6);
+}
+.brand-name {font-size:19px;font-weight:800;color:var(--navy)}
+.brand-sub {font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:1.2px}
+.top-actions {display:flex;align-items:center;gap:12px}
+.member-chip {
+    display:flex;align-items:center;gap:9px;padding:8px 13px;
+    border-radius:30px;background:#f0f6ff;color:var(--navy);font-size:13px;font-weight:700;
+}
+.member-avatar {
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:#d6eaff;color:#1769bd;font-weight:800;
+}
+.logout {
+    border:0;border-radius:10px;padding:12px 17px;
+    color:#fff;background:var(--navy);font-weight:700;
+}
+.logout:hover {background:var(--blue)}
+.logout:disabled {opacity:.6;cursor:wait}
+
+/* Hero */
+.hero {
+    position:relative;overflow:hidden;margin-top:20px;padding:39px;
+    border-radius:23px;color:#fff;
+    background:linear-gradient(115deg,#102c55 0%,#15549a 55%,#318ce0 100%);
+    box-shadow:0 16px 38px rgba(23,91,163,.18);
+}
+.hero:after {
+    content:"";position:absolute;width:300px;height:300px;right:5%;top:-150px;
+    border:1px solid #ffffff25;border-radius:50%;
+    box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08;
+}
+.hero-content {position:relative;z-index:1;max-width:750px}
+.eyebrow {font-size:11px;font-weight:800;letter-spacing:2px;color:#b9dcff}
+.hero h1 {font-size:clamp(27px,4vw,40px);margin:13px 0 10px}
+.hero p {color:#d6eaff;line-height:1.7;margin:0}
+.hero-search {
+    display:flex;gap:10px;max-width:690px;margin-top:25px;padding:7px;
+    background:#fff;border-radius:13px;box-shadow:0 9px 25px #061c3d35;
+}
+.hero-search input {
+    flex:1;min-width:0;border:0;outline:0;padding:12px 13px;
+    color:var(--ink);background:transparent;font-size:14px;
+}
+.hero-search button {
+    border:0;border-radius:9px;padding:0 21px;background:#1769bd;
+    color:#fff;font-weight:700;
+}
+.hero-search button:hover {background:#0f4e91}
+.hero-hint {font-size:12px;color:#d5eaff;margin-top:12px}
+
+/* Sections */
+.section {margin-top:31px}
+.section-heading {
+    display:flex;justify-content:space-between;align-items:end;
+    gap:15px;margin-bottom:16px;
+}
+.section-heading h2 {margin:0;color:var(--navy);font-size:21px}
+.section-heading p {margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.section-count {
+    padding:7px 12px;border-radius:20px;background:#e5f1ff;
+    color:#1769bd;font-size:12px;font-weight:800;white-space:nowrap;
+}
+
+/* Stats */
+.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.stat-card {
+    position:relative;overflow:hidden;padding:21px;border-radius:16px;
+    border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);
+}
+.stat-top {display:flex;justify-content:space-between;align-items:center}
+.stat-label {color:var(--muted);font-size:13px;font-weight:600}
+.stat-icon {
+    width:39px;height:39px;display:grid;place-items:center;
+    border-radius:12px;background:#eaf4ff;font-size:19px;
+}
+.stat-value {font-size:30px;font-weight:800;color:var(--navy);margin-top:12px}
+.stat-note {font-size:11px;color:#8a98aa;margin-top:5px}
+
+/* Library cards */
+.library-grid {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;
+}
+.library-card {
+    overflow:hidden;border:1px solid var(--line);border-radius:17px;
+    background:#fff;box-shadow:var(--shadow);transition:.2s;
+}
+.library-card:hover,.book-card:hover {
+    transform:translateY(-3px);box-shadow:0 16px 35px rgba(29,73,127,.13);
+}
+.library-art {
+    height:112px;display:flex;align-items:center;justify-content:space-between;
+    padding:19px 22px;color:#fff;
+    background:linear-gradient(120deg,#17447e,#378fe0);
+}
+.library-art.alt1 {background:linear-gradient(120deg,#174d76,#39a5b4)}
+.library-art.alt2 {background:linear-gradient(120deg,#343f83,#777de0)}
+.library-art span:first-child {font-size:37px}
+.library-art .art-label {font-size:10px;letter-spacing:1.4px;font-weight:800;color:#e3f1ff}
+.library-body {padding:19px}
+.library-body h3 {margin:0 0 10px;color:var(--navy);font-size:17px}
+.library-body p {margin:7px 0;color:var(--muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.library-meta {
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    margin-top:14px;padding-top:13px;border-top:1px solid var(--line);
+}
+.library-count {
+    padding:7px 10px;border-radius:8px;background:#eaf4ff;
+    color:#1769bd;font-size:11px;font-weight:800;
+}
+.library-type {font-size:10px;color:#75859a;text-align:right}
+
+/* Catalogue controls */
+.catalogue-tools {
+    display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px;
+}
+.filter-input,.filter-select {
+    min-height:43px;border:1px solid #dce6f2;border-radius:10px;
+    background:#fff;color:var(--ink);padding:10px 13px;outline:none;
+}
+.filter-input {flex:1;min-width:220px}
+.filter-select {min-width:150px}
+.filter-input:focus,.filter-select:focus {border-color:#3188e8;box-shadow:0 0 0 3px #3188e815}
+.results-line {font-size:12px;color:var(--muted);margin:0 0 13px}
+
+/* Book cards */
+.book-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.book-card {
+    display:flex;flex-direction:column;overflow:hidden;min-width:0;
+    border:1px solid var(--line);border-radius:16px;background:#fff;
+    box-shadow:var(--shadow);transition:.2s;
+}
+.book-top {
+    display:flex;align-items:center;gap:15px;padding:18px;
+    background:linear-gradient(110deg,#f0f7ff,#fff);
+    border-bottom:1px solid var(--line);
+}
+.book-cover {
+    flex:0 0 66px;width:66px;height:88px;border-radius:8px;
+    display:grid;place-items:center;color:white;font-size:31px;
+    background:linear-gradient(145deg,#163c70,#3a8ddd);
+    box-shadow:4px 6px 12px #183f7025;
+}
+.book-cover.alt1 {background:linear-gradient(145deg,#17616d,#42a9a4)}
+.book-cover.alt2 {background:linear-gradient(145deg,#4b3c85,#9275d0)}
+.book-cover.alt3 {background:linear-gradient(145deg,#864a38,#d58b55)}
+.book-heading {min-width:0}
+.book-heading h3 {font-size:15px;line-height:1.4;color:var(--navy);margin:0 0 6px;overflow-wrap:anywhere}
+.book-heading p {font-size:12px;color:var(--muted);margin:0;line-height:1.4}
+.book-details {padding:16px 18px;display:grid;gap:10px;flex:1}
+.detail-row {display:flex;justify-content:space-between;gap:12px;font-size:12px}
+.detail-row span:first-child {color:var(--muted)}
+.detail-row strong {color:#344d6c;text-align:right;overflow-wrap:anywhere}
+.tag-row {display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tag {
+    padding:6px 9px;border-radius:7px;background:#edf5ff;
+    color:#2368a9;font-size:10px;font-weight:700;
+}
+.price-line {
+    margin-top:3px;padding-top:12px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.price-label {font-size:11px;color:var(--muted)}
+.price-value {font-size:15px;color:var(--navy);font-weight:800}
+.availability-title {font-size:11px;font-weight:800;color:#315578;margin-top:2px}
+.location-list {display:grid;gap:7px}
+.location-item {
+    padding:9px 10px;border-radius:9px;background:#f6f9fd;
+    border:1px solid #edf1f7;
+}
+.location-name {font-size:11px;font-weight:700;color:#315578}
+.location-info {font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
+.available {color:var(--green);font-weight:800}
+.unavailable {color:var(--red);font-weight:800}
+.empty {
+    grid-column:1/-1;padding:35px 18px;text-align:center;
+    border:1px dashed #cbd9e9;border-radius:14px;background:#fff;
+    color:var(--muted);font-size:13px;
+}
+.message {
+    margin-top:13px;padding:11px 13px;border-radius:9px;
+    background:#fff1f1;color:#b33d49;font-size:12px;display:none;
+}
+.footer {padding:32px 10px;text-align:center;color:#8795a8;font-size:11px}
+
+/* Responsive */
+@media(max-width:1000px) {
+    .library-grid,.book-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px) {
+    .dashboard-wrap {width:92%;margin-top:13px}
+    .topbar {padding:13px;gap:8px}
+    .brand-name {font-size:16px}
+    .brand-sub {font-size:9px}
+    .brand-icon {width:39px;height:39px}
+    .member-chip {font-size:11px;padding:6px}
+    .logout {padding:10px;font-size:11px}
+    .hero {padding:27px 21px;border-radius:17px}
+    .hero-search {gap:5px}
+    .hero-search input {font-size:12px;padding:10px 7px}
+    .hero-search button {padding:0 12px;font-size:12px}
+    .stats {gap:10px}
+    .stat-card {padding:16px}
+    .stat-value {font-size:25px}
+    .library-grid,.book-grid {grid-template-columns:1fr}
+    .section-heading h2 {font-size:19px}
+}
+@media(max-width:390px) {
+    .member-chip {display:none}
+    .filter-select {flex:1;min-width:0}
+}
+
+/* Side-by-side member dashboard */
+.dashboard-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    margin-top: 10px;
+}
+
+.dashboard-panels > .section {
+    min-width: 0;
+    margin-top: 20px;
+}
+
+.dashboard-panels .library-grid,
+.dashboard-panels .book-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-height: 68vh;
+    overflow-y: auto;
+    align-content: start;
+    padding: 3px 8px 10px 2px;
+    scrollbar-width: thin;
+    scrollbar-color: #a9c7e8 #edf4fc;
+}
+
+.dashboard-panels .library-grid::-webkit-scrollbar,
+.dashboard-panels .book-grid::-webkit-scrollbar {
+    width: 7px;
+}
+
+.dashboard-panels .library-grid::-webkit-scrollbar-thumb,
+.dashboard-panels .book-grid::-webkit-scrollbar-thumb {
+    background: #a9c7e8;
+    border-radius: 10px;
+}
+
+.stats .stat-card {
+    cursor: pointer;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.stats .stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #8bbcf0;
+    box-shadow: 0 14px 30px rgba(29,73,127,.14);
+}
+
+@media(max-width:850px) {
+    .dashboard-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-panels .library-grid,
+    .dashboard-panels .book-grid {
+        max-height: 55vh;
+    }
+}
+
+/* ===== LIBRARYHUB MEMBER PREMIUM GLASS THEME ===== */
+
+:root {
+    --shadow: 0 18px 42px rgba(35,75,145,.11);
+    --line: rgba(255,255,255,.78);
+}
 
 body {
-    margin: 0;
-    background: #f2f6fc;
-    color: #1b3152;
-    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 8% 8%, rgba(125,177,255,.30), transparent 34%),
+        radial-gradient(ellipse at 92% 18%, rgba(166,197,255,.30), transparent 32%),
+        radial-gradient(ellipse at 55% 95%, rgba(198,218,255,.35), transparent 38%),
+        linear-gradient(135deg,#edf4ff,#e5eeff 55%,#f5f8ff);
 }
 
 .dashboard-wrap {
-    width: min(1200px, 94%);
-    margin: 35px auto;
+    width: min(1360px,94%);
 }
 
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    padding: 27px 32px;
-    border-radius: 20px;
-    color: white;
-    background: linear-gradient(115deg, #102d59, #287fca);
-    box-shadow: 0 14px 35px rgba(25,70,130,.17);
+.topbar {
+    background: rgba(255,255,255,.66);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 21px;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: var(--shadow);
 }
 
-.header h1 { margin: 8px 0; font-size: 27px; }
-.header p { margin: 0; color: #d6e9ff; }
+.brand-icon {
+    box-shadow: 0 8px 20px rgba(35,105,190,.20);
+}
+
+.member-chip {
+    background: rgba(230,241,255,.82);
+    border: 1px solid rgba(255,255,255,.9);
+}
+
+.member-avatar {
+    background: linear-gradient(145deg,#e4efff,#bdd5ff);
+}
 
 .logout {
-    border: 1px solid #ffffff80;
-    border-radius: 10px;
-    padding: 12px 20px;
-    color: white;
-    background: #ffffff20;
-    font-weight: bold;
-    cursor: pointer;
+    background: linear-gradient(120deg,#174b91,#347fe0);
+    box-shadow: 0 7px 17px rgba(35,95,175,.18);
+    transition: .22s ease;
 }
 
-.section-title {
-    margin: 32px 0 16px;
-    color: #173b6b;
-    font-size: 21px;
+.logout:hover {
+    background: linear-gradient(120deg,#103b78,#246bd0);
+    transform: translateY(-2px);
 }
 
-.welcome {
-    margin-top: 25px;
-    padding: 27px;
-    border-radius: 17px;
-    background: white;
-    box-shadow: 0 8px 25px #173b6b0c;
+.hero {
+    border: 1px solid rgba(255,255,255,.28);
+    box-shadow: 0 20px 45px rgba(23,91,163,.20);
 }
 
-.welcome h2 { margin: 0 0 10px; }
-.welcome p { color: #718097; line-height: 1.7; }
+.hero-search {
+    background: rgba(255,255,255,.91);
+    border: 1px solid rgba(255,255,255,.95);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
 
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-top: 22px;
+.hero-search input {
+    border-radius: 9px;
+}
+
+.hero-search button {
+    background: linear-gradient(120deg,#1769bd,#3989ed);
+    transition: .2s ease;
+}
+
+.hero-search button:hover {
+    background: linear-gradient(120deg,#104d91,#246dc7);
+    transform: translateY(-1px);
+}
+
+.stat-card,
+.library-card,
+.book-card {
+    background: rgba(255,255,255,.70);
+    border: 1px solid rgba(255,255,255,.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 14px 36px rgba(39,78,140,.10);
 }
 
 .stat-card {
-    padding: 22px;
-    border-radius: 15px;
-    background: white;
-    box-shadow: 0 8px 25px #173b6b0c;
+    border-radius: 20px;
+    transition: transform .24s ease, box-shadow .24s ease;
 }
 
-.stat-card span {
-    color: #718097;
-    font-size: 14px;
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 19px 38px rgba(43,91,170,.16);
 }
 
-.stat-card h2 {
-    margin: 12px 0 0;
-    color: #1766b2;
-    font-size: 30px;
+.stat-icon {
+    background: linear-gradient(145deg,#eaf2ff,#cbdfff);
+    border: 1px solid rgba(255,255,255,.95);
+    color: #2864dc;
 }
 
-.library-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+.stat-value {
+    color: #1d4f9f;
 }
 
-.library-card {
-    padding: 22px;
-    border: 1px solid #e3ebf5;
-    border-radius: 16px;
-    background: white;
-    box-shadow: 0 8px 25px #173b6b0c;
+.section-count,
+.library-count,
+.tag {
+    background: linear-gradient(120deg,#e8f1ff,#d9e8ff);
+    color: #245db8;
+    border: 1px solid rgba(255,255,255,.85);
 }
 
-.library-card h3 {
-    margin: 0 0 12px;
-    color: #1766b2;
+.library-card,
+.book-card {
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform .23s ease, box-shadow .23s ease;
 }
 
-.library-card p {
-    margin: 8px 0;
-    color: #65758c;
-    font-size: 13px;
-    line-height: 1.5;
+.library-card:hover,
+.book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 19px 36px rgba(39,78,140,.15);
 }
 
-.library-card .count {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 7px 11px;
-    border-radius: 8px;
-    background: #e8f3ff;
-    color: #1766b2;
-    font-size: 12px;
-    font-weight: bold;
+.library-art {
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,.16);
 }
 
-.search-box {
-    width: 100%;
-    margin-bottom: 16px;
-    padding: 14px 17px;
-    border: 1px solid #dce6f2;
-    border-radius: 11px;
-    background: white;
-    font-size: 14px;
+.library-body,
+.book-details {
+    background: rgba(255,255,255,.25);
+}
+
+.book-top {
+    background: linear-gradient(115deg,rgba(226,239,255,.88),rgba(255,255,255,.78));
+}
+
+.catalogue-tools .filter-input,
+.catalogue-tools .filter-select {
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 13px;
+    box-shadow: 0 5px 15px rgba(39,78,140,.05);
+    transition: .2s ease;
+}
+
+.catalogue-tools .filter-input:focus,
+.catalogue-tools .filter-select:focus {
     outline: none;
+    border-color: #75a2f5;
+    box-shadow: 0 0 0 4px rgba(67,125,230,.12);
 }
 
-.search-box:focus { border-color: #287fca; }
-
-.table-wrap {
-    overflow-x: auto;
-    border-radius: 15px;
-    background: white;
-    box-shadow: 0 8px 25px #173b6b0c;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 850px;
-}
-
-th, td {
-    padding: 15px;
-    border-bottom: 1px solid #edf1f6;
-    text-align: left;
-    font-size: 13px;
-}
-
-th {
-    color: #315578;
-    background: #edf5ff;
-}
-
-td { color: #5e6e83; }
-
-.available {
-    color: #138451;
-    font-weight: bold;
-}
-
-.unavailable {
-    color: #c04b4b;
-    font-weight: bold;
-}
-
-.message {
-    margin: 15px 0;
-    color: #c04444;
+.location-item {
+    background: rgba(235,243,255,.75);
+    border: 1px solid rgba(255,255,255,.92);
+    border-radius: 11px;
 }
 
 .empty {
-    padding: 25px;
-    text-align: center;
-    color: #718097;
+    background: rgba(255,255,255,.65);
+    border: 1px dashed #a9c7e8;
+    border-radius: 16px;
 }
 
-.footer {
-    padding: 25px;
-    text-align: center;
-    color: #8492a6;
-    font-size: 12px;
+.dashboard-panels {
+    gap: 22px;
 }
 
-@media(max-width:800px) {
-    .library-grid { grid-template-columns: repeat(2, 1fr); }
-    .stats { grid-template-columns: 1fr; }
+.dashboard-panels > .section {
+    min-width: 0;
 }
 
-@media(max-width:550px) {
-    .header { align-items: flex-start; flex-direction: column; }
-    .library-grid { grid-template-columns: 1fr; }
-    .dashboard-wrap { width: 92%; }
+.dashboard-panels .library-grid,
+.dashboard-panels .book-grid {
+    scrollbar-width: thin;
+    scrollbar-color: #a9c7e8 rgba(237,244,252,.7);
+}
+
+.dashboard-panels .library-grid::-webkit-scrollbar,
+.dashboard-panels .book-grid::-webkit-scrollbar {
+    width: 7px;
+}
+
+.dashboard-panels .library-grid::-webkit-scrollbar-thumb,
+.dashboard-panels .book-grid::-webkit-scrollbar-thumb {
+    background: #a9c7e8;
+    border-radius: 10px;
+}
+
+@media(max-width:850px) {
+    .dashboard-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-panels .library-grid,
+    .dashboard-panels .book-grid {
+        max-height: 55vh;
+    }
+}
+
+@media(max-width:650px) {
+    .dashboard-wrap {
+        width: 92%;
+    }
+
+    .topbar {
+        background: rgba(255,255,255,.78);
+        backdrop-filter: blur(16px);
+    }
+
+    .hero {
+        box-shadow: 0 12px 28px rgba(23,91,163,.17);
+    }
 }
 </style>
 </head>
@@ -209,194 +540,330 @@ td { color: #5e6e83; }
 <body>
 <main class="dashboard-wrap">
 
-<header class="header">
-    <div>
-        <p>LIBRARYHUB · MEMBER PORTAL</p>
-        <h1>Member Dashboard</h1>
-        <p>Explore libraries and discover available books.</p>
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">📚</div>
+        <div>
+            <div class="brand-name">LibraryHub</div>
+            <div class="brand-sub">MEMBER PORTAL</div>
+        </div>
     </div>
-    <button class="logout" id="logoutButton">Sign Out</button>
+    <div class="top-actions">
+        <div class="member-chip">
+            <span class="member-avatar" id="memberAvatar">M</span>
+            <span id="topMemberName">Member</span>
+        </div>
+        <button class="logout" id="logoutButton">↪ Sign Out</button>
+    </div>
 </header>
 
-<section class="welcome">
-    <h2>Welcome, <span id="memberName">Member</span>!</h2>
-    <p>Your LibraryHub member account is active. Explore the libraries, search books and check their availability.</p>
-    <p id="dashboardMessage" class="message"></p>
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">YOUR WORLD OF KNOWLEDGE</div>
+        <h1>Discover. Explore. Read.</h1>
+        <p>Explore libraries, discover books and find the right place to read. Your next favourite book is waiting for you.</p>
+        <div class="hero-search">
+            <input type="search" id="bookSearch" placeholder="Search books, authors, ISBN, category or library..." aria-label="Search books">
+            <button type="button" id="searchButton">Search</button>
+        </div>
+        <div class="hero-hint">Search across the LibraryHub network and discover available copies.</div>
+    </div>
 </section>
 
-<h2 class="section-title">Your Library Overview</h2>
+<div id="dashboardMessage" class="message"></div>
 
 <section class="stats">
-    <div class="stat-card">
-        <span>Available Libraries</span>
-        <h2 id="libraryCount">0</h2>
+    <article class="stat-card">
+        <div class="stat-top"><span class="stat-label">Available Libraries</span><span class="stat-icon">🏛️</span></div>
+        <div class="stat-value" id="libraryCount">—</div>
+        <div class="stat-note">Explore the library network</div>
+    </article>
+    <article class="stat-card">
+        <div class="stat-top"><span class="stat-label">Book Titles</span><span class="stat-icon">📚</span></div>
+        <div class="stat-value" id="bookCount">—</div>
+        <div class="stat-note">Books listed in the catalogue</div>
+    </article>
+    <article class="stat-card">
+        <div class="stat-top"><span class="stat-label">Available Copies</span><span class="stat-icon">📖</span></div>
+        <div class="stat-value" id="availableCount">—</div>
+        <div class="stat-note">Available across listed inventories</div>
+    </article>
+</section>
+
+<div class="dashboard-panels">
+<section class="section" id="librariesSection">
+    <div class="section-heading">
+        <div><h2>Explore Libraries</h2><p>Discover libraries, locations and contact information.</p></div>
+        <span class="section-count" id="libraryCountBadge">Loading...</span>
     </div>
-    <div class="stat-card">
-        <span>Unique Book Titles</span>
-        <h2 id="bookCount">0</h2>
-    </div>
-    <div class="stat-card">
-        <span>Available Copies</span>
-        <h2 id="availableCount">0</h2>
+    <div class="library-grid" id="libraryGrid">
+        <div class="empty">Loading libraries...</div>
     </div>
 </section>
 
-<h2 class="section-title">Explore Our Libraries</h2>
-<section class="library-grid" id="libraryGrid">
-    <div class="empty">Loading libraries...</div>
+<section class="section" id="catalogueSection">
+    <div class="section-heading">
+        <div><h2>Explore Book Catalogue</h2><p>Find books and see where they are available.</p></div>
+        <span class="section-count" id="bookCountBadge">Loading...</span>
+    </div>
+
+    <div class="catalogue-tools">
+        <select id="categoryFilter" class="filter-select" aria-label="Filter by category">
+            <option value="">All Categories</option>
+        </select>
+        <select id="languageFilter" class="filter-select" aria-label="Filter by language">
+            <option value="">All Languages</option>
+        </select>
+        <select id="availabilityFilter" class="filter-select" aria-label="Filter by availability">
+            <option value="all">All Books</option>
+            <option value="available">Available Only</option>
+            <option value="unavailable">Unavailable</option>
+        </select>
+    </div>
+    <p class="results-line" id="resultsLine">Loading catalogue...</p>
+    <div class="book-grid" id="bookGrid">
+        <div class="empty">Loading book catalogue...</div>
+    </div>
 </section>
 
-<h2 class="section-title">Book Catalogue</h2>
-<input
-    type="search"
-    id="bookSearch"
-    class="search-box"
-    placeholder="Search by title, author, category, language, ISBN, code or library..."
->
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-    <th>Book Title</th>
-    <th>Author</th>
-    <th>Category</th>
-    <th>Language</th>
-    <th>Book Code</th>
-    <th>Library</th>
-    <th>Available</th>
-    <th>Total Copies</th>
-    <th>Price (BDT)</th>
-</tr>
-</thead>
-<tbody id="bookTable">
-<tr><td colspan="9" class="empty">Loading book catalogue...</td></tr>
-</tbody>
-</table>
 </div>
-
 <footer class="footer">LibraryHub · Advanced Multi-Library Management System</footer>
 </main>
 
 <script>
 let catalogueItems = [];
+let allBooks = [];
+let allLibraries = [];
 
 function safe(value) {
     return String(value ?? "").replace(/[&<>"']/g, function(ch) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        }[ch];
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];
     });
 }
 
-function loadLibraries(items) {
-    const libraries = new Map();
+function display(value, fallback = "Not provided") {
+    return value === null || value === undefined || String(value).trim() === ""
+        ? fallback : safe(value);
+}
+
+function money(value) {
+    if (value === null || value === undefined || value === "") return "Not provided";
+    const number = Number(value);
+    return Number.isFinite(number) ? "৳ " + number.toLocaleString("en-BD") : "Not provided";
+}
+
+function setMessage(message) {
+    const box = document.getElementById("dashboardMessage");
+    box.textContent = message || "";
+    box.style.display = message ? "block" : "none";
+}
+
+function makeLibraries(items) {
+    const map = new Map();
 
     items.forEach(item => {
-        if (!libraries.has(item.libraryId)) {
-            libraries.set(item.libraryId, {
-                name: item.libraryName,
-                area: item.area,
-                address: item.address,
-                contact: item.contact,
-                books: new Set()
+        if (!map.has(item.libraryId)) {
+            map.set(item.libraryId, {
+                id:item.libraryId,
+                name:item.libraryName,
+                area:item.area,
+                address:item.address,
+                contact:item.contact,
+                type:item.libraryType,
+                books:new Set()
             });
         }
-
         if (item.bookId !== null && item.bookId !== undefined) {
-            libraries.get(item.libraryId).books.add(item.bookId);
+            map.get(item.libraryId).books.add(item.bookId);
         }
     });
 
-    document.getElementById("libraryCount").textContent = libraries.size;
+    return Array.from(map.values());
+}
 
+function makeBooks(items) {
+    const map = new Map();
+
+    items.forEach(item => {
+        if (item.bookId === null || item.bookId === undefined) return;
+
+        if (!map.has(item.bookId)) {
+            map.set(item.bookId, {
+                id:item.bookId,
+                title:item.title,
+                author:item.author,
+                category:item.category,
+                language:item.language,
+                isbn:item.isbn,
+                code:item.bookCode,
+                edition:item.edition,
+                publisher:item.publisher,
+                total:0,
+                available:0,
+                locations:[],
+                prices:[]
+            });
+        }
+
+        const book = map.get(item.bookId);
+        const total = Number(item.totalCopies || 0);
+        const available = Number(item.availableCopies || 0);
+
+        book.total += total;
+        book.available += available;
+
+        if (item.bookPrice !== null && item.bookPrice !== undefined && item.bookPrice !== "") {
+            const price = Number(item.bookPrice);
+            if (Number.isFinite(price)) book.prices.push(price);
+        }
+
+        book.locations.push({
+            name:item.libraryName,
+            area:item.area,
+            contact:item.contact,
+            total:total,
+            available:available,
+            price:item.bookPrice
+        });
+    });
+
+    return Array.from(map.values());
+}
+
+function renderLibraries() {
     const grid = document.getElementById("libraryGrid");
+    document.getElementById("libraryCount").textContent = allLibraries.length;
+    document.getElementById("libraryCountBadge").textContent = allLibraries.length + " Libraries";
 
-    if (libraries.size === 0) {
+    if (!allLibraries.length) {
         grid.innerHTML = '<div class="empty">No libraries found.</div>';
         return;
     }
 
-    grid.innerHTML = Array.from(libraries.values()).map(lib => `
+    const icons = ["🏛️","📚","🏫"];
+    grid.innerHTML = allLibraries.map((lib,index) => `
         <article class="library-card">
-            <h3>${safe(lib.name)}</h3>
-            <p><strong>Area:</strong> ${safe(lib.area || "Not specified")}</p>
-            <p><strong>Address:</strong> ${safe(lib.address || "Not specified")}</p>
-            <p><strong>Contact:</strong> ${safe(lib.contact || "Not available")}</p>
-            <span class="count">${lib.books.size} Book Titles</span>
+            <div class="library-art ${index % 3 === 1 ? "alt1" : index % 3 === 2 ? "alt2" : ""}">
+                <span>${icons[index % 3]}</span>
+                <span class="art-label">LIBRARY NETWORK</span>
+            </div>
+            <div class="library-body">
+                <h3>${display(lib.name,"Unnamed Library")}</h3>
+                <p>📍 <strong>Area:</strong> ${display(lib.area)}</p>
+                <p>🏠 <strong>Address:</strong> ${display(lib.address)}</p>
+                <p>☎️ <strong>Contact:</strong> ${display(lib.contact)}</p>
+                <div class="library-meta">
+                    <span class="library-count">${lib.books.size} Book Titles</span>
+                    <span class="library-type">${display(lib.type,"Library")}</span>
+                </div>
+            </div>
         </article>
     `).join("");
 }
 
-function loadStats(items) {
-    const titles = new Set();
-    let available = 0;
+function populateFilters() {
+    const categories = [...new Set(allBooks.map(b => b.category).filter(Boolean))].sort();
+    const languages = [...new Set(allBooks.map(b => b.language).filter(Boolean))].sort();
 
-    items.forEach(item => {
-        if (item.bookId !== null && item.bookId !== undefined) {
-            titles.add(item.bookId);
-            available += Number(item.availableCopies || 0);
-        }
-    });
+    document.getElementById("categoryFilter").innerHTML =
+        '<option value="">All Categories</option>' +
+        categories.map(v => `<option value="${safe(v)}">${safe(v)}</option>`).join("");
 
-    document.getElementById("bookCount").textContent = titles.size;
-    document.getElementById("availableCount").textContent = available;
+    document.getElementById("languageFilter").innerHTML =
+        '<option value="">All Languages</option>' +
+        languages.map(v => `<option value="${safe(v)}">${safe(v)}</option>`).join("");
 }
 
-function renderBooks(searchText = "") {
-    const tbody = document.getElementById("bookTable");
-    const query = searchText.toLowerCase().trim();
+function renderBooks() {
+    const query = document.getElementById("bookSearch").value.toLowerCase().trim();
+    const category = document.getElementById("categoryFilter").value;
+    const language = document.getElementById("languageFilter").value;
+    const availability = document.getElementById("availabilityFilter").value;
 
-    const filtered = catalogueItems.filter(item => {
-        if (item.bookId === null || item.bookId === undefined) return false;
-
+    const filtered = allBooks.filter(book => {
         const searchable = [
-            item.title,
-            item.author,
-            item.category,
-            item.language,
-            item.isbn,
-            item.bookCode,
-            item.libraryName,
-            item.area
+            book.title,book.author,book.category,book.language,
+            book.isbn,book.code,book.publisher,book.edition,
+            ...book.locations.map(l => [l.name,l.area,l.contact].join(" "))
         ].join(" ").toLowerCase();
 
-        return searchable.includes(query);
+        if (query && !searchable.includes(query)) return false;
+        if (category && book.category !== category) return false;
+        if (language && book.language !== language) return false;
+        if (availability === "available" && book.available <= 0) return false;
+        if (availability === "unavailable" && book.available > 0) return false;
+        return true;
     });
 
-    if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" class="empty">No matching books found.</td></tr>';
+    document.getElementById("resultsLine").textContent =
+        "Showing " + filtered.length + " of " + allBooks.length + " unique book titles";
+
+    document.getElementById("bookCountBadge").textContent = allBooks.length + " Titles";
+
+    const grid = document.getElementById("bookGrid");
+
+    if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">No matching books found. Try another search or filter.</div>';
         return;
     }
 
-    tbody.innerHTML = filtered.map(item => {
-        const available = Number(item.availableCopies || 0);
-        const status = available > 0 ? "available" : "unavailable";
+    const covers = ["","alt1","alt2","alt3"];
+
+    grid.innerHTML = filtered.map((book,index) => {
+        const statusClass = book.available > 0 ? "available" : "unavailable";
+        const locations = book.locations.map(loc => `
+            <div class="location-item">
+                <div class="location-name">${display(loc.name,"Unnamed Library")}</div>
+                <div class="location-info">
+                    📍 ${display(loc.area,"Area not provided")}<br>
+                    ☎ ${display(loc.contact,"Contact not provided")}<br>
+                    <span class="${loc.available > 0 ? "available" : "unavailable"}">
+                        ${loc.available > 0 ? loc.available + " available" : "Currently unavailable"}
+                    </span>
+                    · ${loc.total} total copies
+                    <br>Price: ${money(loc.price)}
+                </div>
+            </div>
+        `).join("");
+
+        const categories = [
+            book.category ? `<span class="tag">${safe(book.category)}</span>` : "",
+            book.language ? `<span class="tag">${safe(book.language)}</span>` : ""
+        ].join("");
 
         return `
-        <tr>
-            <td><strong>${safe(item.title)}</strong></td>
-            <td>${safe(item.author)}</td>
-            <td>${safe(item.category)}</td>
-            <td>${safe(item.language || "Not specified")}</td>
-            <td>${safe(item.bookCode)}</td>
-            <td>${safe(item.libraryName)}</td>
-            <td class="${status}">${available > 0 ? available + " Available" : "Unavailable"}</td>
-            <td>${Number(item.totalCopies || 0)}</td>
-            <td>${item.bookPrice == null ? "N/A" : Number(item.bookPrice).toLocaleString("en-BD")}</td>
-        </tr>`;
+        <article class="book-card">
+            <div class="book-top">
+                <div class="book-cover ${covers[index % covers.length]}">📖</div>
+                <div class="book-heading">
+                    <h3>${display(book.title,"Untitled Book")}</h3>
+                    <p>by ${display(book.author,"Unknown Author")}</p>
+                </div>
+            </div>
+            <div class="book-details">
+                <div class="tag-row">${categories || '<span class="tag">Uncategorized</span>'}</div>
+                <div class="detail-row"><span>Book Code</span><strong>${display(book.code)}</strong></div>
+                <div class="detail-row"><span>ISBN</span><strong>${display(book.isbn)}</strong></div>
+                <div class="detail-row"><span>Edition</span><strong>${display(book.edition)}</strong></div>
+                <div class="detail-row"><span>Publisher</span><strong>${display(book.publisher)}</strong></div>
+                <div class="price-line">
+                    <span class="price-label">Listed Price</span>
+                    <span class="price-value">${book.prices.length ? money(book.prices[0]) : "Not provided"}</span>
+                </div>
+                <div class="detail-row">
+                    <span>Total availability</span>
+                    <strong class="${statusClass}">${book.available} / ${book.total} available</strong>
+                </div>
+                <div class="availability-title">AVAILABLE AT THESE LIBRARIES</div>
+                <div class="location-list">${locations || '<div class="location-item">No library information available.</div>'}</div>
+            </div>
+        </article>`;
     }).join("");
 }
 
 async function loadMember() {
-    const message = document.getElementById("dashboardMessage");
-
     try {
-        const response = await fetch("/api/me");
+        const response = await fetch("/api/me", {credentials:"same-origin"});
 
         if (!response.ok) {
             location.replace("/user-login.html");
@@ -410,45 +877,92 @@ async function loadMember() {
             return;
         }
 
-        document.getElementById("memberName").textContent = member.username;
+        const username = member.username || "Member";
+        document.getElementById("topMemberName").textContent = username;
+        document.getElementById("memberAvatar").textContent = username.charAt(0).toUpperCase();
 
-        const catalogueResponse = await fetch("/api/member/catalogue");
+        const response2 = await fetch("/api/member/catalogue", {credentials:"same-origin"});
 
-        if (catalogueResponse.status === 401) {
+        if (response2.status === 401) {
             location.replace("/user-login.html");
             return;
         }
 
-        if (!catalogueResponse.ok) {
-            throw new Error("Could not load library catalogue.");
-        }
+        if (!response2.ok) throw new Error("Could not load the library catalogue.");
 
-        const data = await catalogueResponse.json();
-        catalogueItems = data.items || [];
+        const data = await response2.json();
+        catalogueItems = Array.isArray(data.items) ? data.items : [];
 
-        loadLibraries(catalogueItems);
-        loadStats(catalogueItems);
+        allLibraries = makeLibraries(catalogueItems);
+        allBooks = makeBooks(catalogueItems);
+
+        const totalAvailable = allBooks.reduce((sum,book) => sum + book.available,0);
+
+        document.getElementById("bookCount").textContent = allBooks.length;
+        document.getElementById("availableCount").textContent = totalAvailable;
+
+        renderLibraries();
+        populateFilters();
         renderBooks();
 
     } catch (error) {
-        message.textContent = error.message || "Unable to load dashboard. Please refresh.";
+        setMessage(error.message || "Unable to load dashboard. Please refresh.");
         document.getElementById("libraryGrid").innerHTML =
             '<div class="empty">Unable to load libraries.</div>';
-        document.getElementById("bookTable").innerHTML =
-            '<tr><td colspan="9" class="empty">Unable to load books.</td></tr>';
+        document.getElementById("bookGrid").innerHTML =
+            '<div class="empty">Unable to load books.</div>';
+        document.getElementById("resultsLine").textContent = "Catalogue could not be loaded.";
     }
 }
 
-document.getElementById("bookSearch").addEventListener("input", function() {
-    renderBooks(this.value);
+const libraryStatCard = document.querySelector(".stats .stat-card:nth-child(1)");
+const bookStatCard = document.querySelector(".stats .stat-card:nth-child(2)");
+
+libraryStatCard.setAttribute("role", "button");
+libraryStatCard.setAttribute("tabindex", "0");
+libraryStatCard.setAttribute("aria-label", "View available libraries");
+
+bookStatCard.setAttribute("role", "button");
+bookStatCard.setAttribute("tabindex", "0");
+bookStatCard.setAttribute("aria-label", "View book titles");
+
+function openDashboardSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (section) {
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+}
+
+libraryStatCard.addEventListener("click", () => openDashboardSection("librariesSection"));
+bookStatCard.addEventListener("click", () => openDashboardSection("catalogueSection"));
+
+libraryStatCard.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openDashboardSection("librariesSection");
+    }
 });
 
-document.getElementById("logoutButton").addEventListener("click", async function() {
+bookStatCard.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openDashboardSection("catalogueSection");
+    }
+});
+document.getElementById("bookSearch").addEventListener("input",renderBooks);
+document.getElementById("searchButton").addEventListener("click",() => {
+    document.getElementById("catalogueSection").scrollIntoView({behavior:"smooth"});
+    renderBooks();
+});
+document.getElementById("categoryFilter").addEventListener("change",renderBooks);
+document.getElementById("languageFilter").addEventListener("change",renderBooks);
+document.getElementById("availabilityFilter").addEventListener("change",renderBooks);
+
+document.getElementById("logoutButton").addEventListener("click",async function() {
     this.disabled = true;
     this.textContent = "Signing out...";
-
     try {
-        await fetch("/api/logout", { method: "POST" });
+        await fetch("/api/logout",{method:"POST",credentials:"same-origin"});
     } finally {
         location.replace("/user-login.html");
     }

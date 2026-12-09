@@ -133,6 +133,301 @@ footer{text-align:center;color:#8a98af;font-size:11px;padding:25px 0}
     .library-grid{grid-template-columns:1fr}
     .inventory-cards,.profile-grid{grid-template-columns:1fr}
 }
+
+/* Admin dashboard: side-by-side library and book panels */
+.admin-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 35px;
+}
+
+.admin-panels > .section {
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+.admin-panels .library-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: 68vh;
+    overflow-y: auto;
+    align-content: start;
+    padding: 3px 8px 10px 2px;
+    scrollbar-width: thin;
+    scrollbar-color: #a9c7e8 #edf4fc;
+}
+
+.admin-panels #books .table-wrap {
+    max-height: 68vh;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #a9c7e8 #edf4fc;
+}
+
+.admin-panels #books thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+@media (max-width: 1050px) {
+    .admin-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-panels .library-grid,
+    .admin-panels #books .table-wrap {
+        max-height: 55vh;
+    }
+}
+
+/* ===== LIBRARYHUB PREMIUM GLASS BLUE THEME ===== */
+
+:root {
+    --bg: #eaf2ff;
+    --navy: #102b59;
+    --blue: #2864dc;
+    --blue2: #5795ff;
+    --text: #172b4d;
+    --muted: #71809b;
+    --border: rgba(255,255,255,.78);
+    --shadow: 0 18px 45px rgba(35,75,145,.12);
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 8% 8%, rgba(125,177,255,.30), transparent 34%),
+        radial-gradient(ellipse at 92% 18%, rgba(166,197,255,.30), transparent 32%),
+        radial-gradient(ellipse at 55% 95%, rgba(198,218,255,.35), transparent 38%),
+        linear-gradient(135deg,#edf4ff,#e5eeff 55%,#f5f8ff);
+    color: var(--text);
+}
+
+.sidebar {
+    background: linear-gradient(155deg,rgba(10,29,69,.97),rgba(24,72,145,.94));
+    border-right: 1px solid rgba(255,255,255,.17);
+    box-shadow: 10px 0 40px rgba(20,53,110,.20);
+}
+
+.brand { letter-spacing: .8px; }
+.brand span { color:#91bdff; }
+
+.nav-link {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transition: all .25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: linear-gradient(110deg,rgba(102,160,255,.30),rgba(255,255,255,.11));
+    border-color: rgba(255,255,255,.18);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.13);
+}
+
+.main { padding-top: 27px; }
+
+.topbar {
+    position: relative;
+    flex-wrap: wrap;
+    padding: 18px 20px;
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 22px;
+    background: rgba(255,255,255,.62);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: var(--shadow);
+}
+
+.topbar h1 {
+    font-size: 27px;
+    letter-spacing: -.5px;
+}
+
+.top-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 390px;
+    min-width: 190px;
+    height: 46px;
+    padding: 0 15px;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 15px;
+    background: rgba(255,255,255,.78);
+    box-shadow: inset 0 1px 5px rgba(50,90,150,.05);
+    transition: .25s ease;
+}
+
+.top-search:focus-within {
+    border-color: #80aaf7;
+    box-shadow: 0 0 0 4px rgba(67,125,230,.13);
+    background: rgba(255,255,255,.97);
+}
+
+.top-search span { font-size:18px; color:#4779c7; }
+
+.top-search input {
+    width:100%;
+    min-width:0;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:var(--text);
+    font-size:13px;
+}
+
+.top-search input::placeholder { color:#8999b3; }
+
+.admin-chip,
+.stat-card,
+.panel,
+.library-card,
+.inventory-card,
+.profile-item {
+    background: rgba(255,255,255,.70);
+    border: 1px solid rgba(255,255,255,.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 14px 36px rgba(39,78,140,.10);
+}
+
+.admin-chip { border-radius:16px; }
+
+.avatar {
+    background:linear-gradient(145deg,#e4efff,#bdd5ff);
+    color:#1f59bd;
+}
+
+.section-heading h2 { letter-spacing:-.3px; }
+
+.stat-card {
+    border-radius:21px;
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+
+.stat-card:hover {
+    transform:translateY(-5px);
+    border-color:#a8c8ff;
+    box-shadow:0 20px 42px rgba(43,91,170,.17);
+}
+
+.stat-icon {
+    background:linear-gradient(145deg,#eaf2ff,#cbdfff);
+    color:#2864dc;
+    border:1px solid rgba(255,255,255,.95);
+}
+
+.stat-number { color:#1d4f9f; }
+
+.panel {
+    border-radius:21px;
+    padding:22px;
+}
+
+.library-card {
+    border-radius:17px;
+    transition:transform .22s ease,box-shadow .22s ease;
+}
+
+.library-card:hover {
+    transform:translateY(-4px);
+    box-shadow:0 17px 32px rgba(39,78,140,.15);
+}
+
+.library-type,
+.count-badge {
+    background:linear-gradient(120deg,#e8f1ff,#d9e8ff);
+    color:#245db8;
+    border:1px solid rgba(255,255,255,.8);
+}
+
+.search-input,
+.filter-select {
+    background:rgba(255,255,255,.82);
+    border:1px solid #dce7f8;
+    border-radius:12px;
+    color:var(--text);
+    transition:.2s ease;
+}
+
+.search-input:focus,
+.filter-select:focus {
+    outline:none;
+    border-color:#75a2f5;
+    box-shadow:0 0 0 4px rgba(67,125,230,.11);
+}
+
+.table-wrap {
+    border-radius:15px;
+    overflow:auto;
+}
+
+table { border-collapse:separate; border-spacing:0; }
+
+th {
+    background:rgba(225,237,255,.92);
+    color:#244c86;
+}
+
+td { border-bottom:1px solid rgba(180,201,233,.35); }
+
+tbody tr { transition:background .2s ease; }
+tbody tr:hover { background:rgba(220,235,255,.45); }
+
+button,
+.logout-btn {
+    transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+
+button:hover { box-shadow:0 7px 18px rgba(40,100,220,.13); }
+
+.inventory-card {
+    border-radius:18px;
+    transition:all .22s ease;
+}
+
+.inventory-card:hover,
+.inventory-card.selected {
+    background:rgba(231,241,255,.92);
+    border-color:#7ba7f4;
+    box-shadow:0 12px 28px rgba(43,91,170,.13);
+}
+
+.detail-panel {
+    background:rgba(231,241,255,.84);
+    border:1px solid #cbdfff;
+    border-radius:16px;
+}
+
+.profile-item { border-radius:15px; }
+
+.logout-btn {
+    background:rgba(255,255,255,.11);
+    border:1px solid rgba(255,255,255,.24);
+}
+
+.logout-btn:hover {
+    background:rgba(255,255,255,.23);
+    transform:translateY(-1px);
+}
+
+@media(max-width:1050px) {
+    .top-search {
+        order:3;
+        max-width:none;
+        flex-basis:100%;
+    }
+}
+
+@media(max-width:720px) {
+    .topbar { padding:15px; }
+    .topbar h1 { font-size:20px; }
+    .top-search { order:3; flex-basis:100%; }
+    .panel { padding:15px; }
+}
 </style>
 </head>
 <body>
@@ -162,7 +457,12 @@ footer{text-align:center;color:#8a98af;font-size:11px;padding:25px 0}
                 <p>Welcome back. Manage your LibraryHub platform.</p>
             </div>
         </div>
-        <div class="admin-chip">
+        <div class="top-search">
+            <span aria-hidden="true">&#128269;</span>
+            <input type="search" id="quickSearch"
+                   placeholder="Search books, authors or book codes..."
+                   aria-label="Search the book catalogue">
+        </div>        <div class="admin-chip">
             <div class="avatar" id="adminAvatar">A</div>
             <div><div class="admin-name" id="adminName">Administrator</div><div class="admin-role">Administrator</div></div>
         </div>
@@ -192,7 +492,8 @@ footer{text-align:center;color:#8a98af;font-size:11px;padding:25px 0}
         </div>
     </section>
 
-    <section class="section" id="libraries">
+    <div class="admin-panels">
+<section class="section" id="libraries">
         <div class="section-heading">
             <div><h2>Library Directory</h2><p>Explore libraries, book centres and learning resources in the directory</p></div>
             <span class="count-badge" id="libraryCountBadge">Loading...</span>
@@ -232,8 +533,9 @@ footer{text-align:center;color:#8a98af;font-size:11px;padding:25px 0}
             <div class="notice">Live book records are loaded from the database. Availability is based on recorded library inventory.</div>
         </div>
     </section>
+</div>
 
-    <section class="section" id="inventory">
+<section class="section" id="inventory">
         <div class="section-heading"><div><h2>Inventory Overview</h2><p>Book quantity and availability information</p></div></div>
         <div class="panel">
             <div class="inventory-cards">
@@ -251,13 +553,6 @@ footer{text-align:center;color:#8a98af;font-size:11px;padding:25px 0}
         </div>
     </section>
 
-    <section class="section" id="search">
-        <div class="section-heading"><div><h2>Quick Search</h2><p>Search the live book catalogue</p></div></div>
-        <div class="panel">
-            <input class="search-input" id="quickSearch" placeholder="Enter a book title, author or book code..." style="width:100%">
-            <p style="font-size:12px;color:#71809b;margin-bottom:0">Search results will be shown in the Book Catalogue section.</p>
-        </div>
-    </section>
 
     <section class="section" id="admin">
         <div class="section-heading"><div><h2>Admin Profile</h2><p>Administrator account information</p></div></div>
@@ -433,12 +728,43 @@ function renderLibraries() {
 }
 
 function goToSection(sectionId) {
+    if (sectionId === "search") {
+        const searchBox = $("quickSearch");
+
+        if (searchBox) {
+            searchBox.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+            searchBox.focus({ preventScroll: true });
+        }
+
+        document.querySelectorAll(".nav-link").forEach(link => {
+            link.classList.toggle(
+                "active",
+                link.dataset.section === "search"
+            );
+        });
+
+        $("sidebar").classList.remove("open");
+        return;
+    }
+
     const section = $(sectionId);
     if (!section) return;
-    section.scrollIntoView({behavior:"smooth", block:"start"});
-    document.querySelectorAll(".nav-link").forEach(link => {
-        link.classList.toggle("active", link.dataset.section === sectionId);
+
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.dataset.section === sectionId
+        );
+    });
+
     $("sidebar").classList.remove("open");
 }
 
